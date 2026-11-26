@@ -40,6 +40,7 @@ public class UIController : MonoBehaviour
     private VisualElement _boonChoicePanel;
     private VisualElement _XPPanel;
     private VisualElement _pausePanel;
+    private VisualElement _demoEndPanel;
 
     // Main menu
     private Button _startGameButton;
@@ -96,6 +97,7 @@ public class UIController : MonoBehaviour
         _XPPanel = _uIDocument.rootVisualElement.Q<VisualElement>("Experience");
         _boonChoicePanel = _uIDocument.rootVisualElement.Q<VisualElement>("BoonChoice");
         _pausePanel = _uIDocument.rootVisualElement.Q<VisualElement>("PauseMenu");
+        _demoEndPanel = _uIDocument.rootVisualElement.Q<VisualElement>("DemoEndMenu");
 
         _startGameButton = _uIDocument.rootVisualElement.Q<Button>("StartButton");
         _levelSelectButton = _uIDocument.rootVisualElement.Q<Button>("LevelSelectButton");
@@ -276,6 +278,7 @@ public class UIController : MonoBehaviour
                 break;
             case HandleGameState.GameState.GameFinished:
                 _canPause = false;
+                StartCoroutine(Transition(_demoEndPanel, TransitionLength, TransitionHoldLength));
                 break;
             case HandleGameState.GameState.Credits:
                 _canPause = false;
@@ -452,7 +455,8 @@ public class UIController : MonoBehaviour
 
     private void HandleDeath_OnBossDeath()
     {
-        StartCoroutine(Transition(_boonChoicePanel, TransitionLength, TransitionHoldLength));
+        // Do not move to next level if demo
+        //StartCoroutine(Transition(_boonChoicePanel, TransitionLength, TransitionHoldLength));
     }
 
     private void SceneController_OnNoMoreLevels()

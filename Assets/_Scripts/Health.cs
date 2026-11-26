@@ -3,7 +3,7 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     public int MaxHealth = 3;
-    private int _currentHealth;
+    [SerializeField] private int _currentHealth;
 
     private void Awake()
     {
@@ -33,5 +33,11 @@ public class Health : MonoBehaviour
     public int GetHealth()
     {
         return _currentHealth;
+    }
+
+    public void ResetHealth()
+    {
+        _currentHealth = MaxHealth;
+        Debug.Log($"{gameObject.name} health reset to {MaxHealth}.");
     }
 }

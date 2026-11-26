@@ -86,7 +86,8 @@ public class HandleGameState : MonoBehaviour
     private void HandleDeath_OnBossDeath()
     {
         UpdateGameState(GameState.LevelEnd);
-        UpdateGameState(GameState.ChoosePowerup);
+        //UpdateGameState(GameState.ChoosePowerup);
+        UpdateGameState(GameState.GameFinished);
     }
 
     private void SignalDemoEnd_OnEnterDemoEnd()

@@ -5,42 +5,34 @@ public class SpawnPlayer : MonoBehaviour
 {
     public GameObject PlayerPrefab;
     private GameObject _player;
-    public Vector3 SpawnPosition;
+    private GameObject _spawnPointObject;
+    private Vector3 _spawnPosition;
+    private Vector3 _defaultSpawnPosition = new Vector3(0f, -4.35f, 0f);
     private Collider2D _playerCollider;
+
+    //private void Awake()
+    //{
+    //    _spawnPoint = GameObject.FindGameObjectWithTag("SpawnPoint");
+    //    if (_spawnPoint != null)
+    //    {
+    //        _spawnPosition = _spawnPoint.transform.position;
+    //    }
+    //    else
+    //    {
+    //        Debug.LogWarning("Spawn point not found. Using default spawn position.");
+    //        _spawnPosition = _defaultSpawnPosition;
+    //    }
+    //}
 
     private void OnEnable()
     {
-        //SceneController.OnLevelLoaded += SceneController_OnLevelLoaded;
         HandleGameState.OnGameStateChanged += HandleGameState_OnGameStateChanged;
     }
 
     private void OnDisable()
     {
-        //SceneController.OnLevelLoaded -= SceneController_OnLevelLoaded;
         HandleGameState.OnGameStateChanged -= HandleGameState_OnGameStateChanged;
     }
-
-    //private void SceneController_OnLevelLoaded()
-    //{
-    //    if(_player == null)
-    //    {
-    //        Debug.Log("Player not found. Spawning player at spawn position.");
-    //        InstantiatePlayer();
-    //    }
-    //    else if (_player != null)
-    //    {
-    //        Debug.Log("Player already exists. Moving player to spawn position.");
-    //        _player.transform.position = SpawnPosition;
-            
-    //        if (!_player.activeSelf)
-    //        {
-    //            Debug.Log("Player inactive. Setting active now and resetting health.");
-    //            _player.SetActive(true);
-    //            _player.GetComponent<PlayerHealth>()?.ResetHealth(); // Reset health when respawning
-    //        }
-    //    }
-
-    //}
 
     private void HandleGameState_OnGameStateChanged(HandleGameState.GameState state)
     {
@@ -53,9 +45,9 @@ public class SpawnPlayer : MonoBehaviour
             }
             else if (_player != null)
             {
-                Debug.Log("Player already exists. Moving player to spawn position.");
-                _player.transform.position = SpawnPosition;
-                _playerCollider = _player.GetComponent<Collider2D>();
+                FindAndSetSpawnPoint();
+                Debug.Log("Player already exists. Moving player to spawn position: " + _spawnPosition);
+                _player.transform.position = _spawnPosition;
                 _playerCollider.enabled = true; // Enable the player's collider when the level starts
                 Invoke(nameof(ReleaseMovementConstraints), 0.25f);
 
@@ -71,16 +63,25 @@ public class SpawnPlayer : MonoBehaviour
         {
             if (_player != null)
             {
-                _playerCollider = _player.GetComponent<Collider2D>();
                 _playerCollider.enabled = false; // Disable the player's collider when the level ends
                 Invoke(nameof(ConstrainMovement), 0.25f);
+            }
+        }
+        else if (state == HandleGameState.GameState.GameFinished)
+        {
+            if (_player != null)
+            {
+                _player.SetActive(false);
             }
         }
     }
 
     private void InstantiatePlayer()
     {
-        _player = Instantiate(PlayerPrefab, SpawnPosition, Quaternion.identity);
+        FindAndSetSpawnPoint();
+        _player = Instantiate(PlayerPrefab, _spawnPosition, Quaternion.identity);
+        _playerCollider = _player.GetComponent<Collider2D>();
+        Debug.Log("Player instantiated at spawn position: " + _spawnPosition);
         // set the player to not destroy on load so it persists across scenes
         DontDestroyOnLoad(_player);
     }
@@ -96,5 +97,20 @@ public class SpawnPlayer : MonoBehaviour
     {
         Rigidbody2D playerRigidbody = _player.GetComponent<Rigidbody2D>();
         playerRigidbody.constraints = RigidbodyConstraints2D.None | RigidbodyConstraints2D.FreezeRotation;
+    }
+
+    private void FindAndSetSpawnPoint()
+    {
+        _spawnPointObject = GameObject.FindGameObjectWithTag("SpawnPoint");
+        if (_spawnPointObject != null)
+        {
+            _spawnPosition = _spawnPointObject.transform.position;
+            Debug.Log("Spawn point found.");
+        }
+        else
+        {
+            Debug.LogWarning("Spawn point not found. Using default spawn position.");
+            _spawnPosition = _defaultSpawnPosition;
+        }
     }
 }

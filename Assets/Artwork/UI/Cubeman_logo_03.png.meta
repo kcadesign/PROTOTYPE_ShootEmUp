@@ -1,0 +1,468 @@
+fileFormatVersion: 2
+guid: 0a5ee65dec3a4574cb49fae966a543e8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6312255789506886075
+    second: Cubeman_logo_03_0
+  - first:
+      213: -8189528211734033848
+    second: Cubeman_logo_03_1
+  - first:
+      213: -5976972056130795131
+    second: Cubeman_logo_03_2
+  - first:
+      213: -3645609043726940188
+    second: Cubeman_logo_03_3
+  - first:
+      213: 802372377939721517
+    second: Cubeman_logo_03_4
+  - first:
+      213: -6960108242850679961
+    second: Cubeman_logo_03_5
+  - first:
+      213: -5549487369927833456
+    second: Cubeman_logo_03_6
+  - first:
+      213: -1556496374174618905
+    second: Cubeman_logo_03_7
+  - first:
+      213: 3893531431314458534
+    second: Cubeman_logo_03_8
+  - first:
+      213: 3625053427571423843
+    second: Cubeman_logo_03_9
+  - first:
+      213: -2662289910219514411
+    second: Cubeman_logo_03_10
+  - first:
+      213: -1686362561466641036
+    second: Cubeman_logo_03_11
+  - first:
+      213: 8791634936557575801
+    second: Cubeman_logo_03_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cubeman_logo_03_0
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 601
+        width: 542
+        height: 587
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5460a0f9dcc5668a0800000000000000
+      internalID: -6312255789506886075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_1
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 681
+        width: 549
+        height: 587
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a8d8d3b73f85e80800000000000000
+      internalID: -8189528211734033848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_2
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 761
+        width: 549
+        height: 579
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58943e115978d0da0800000000000000
+      internalID: -5976972056130795131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_3
+      rect:
+        serializedVersion: 2
+        x: 1833
+        y: 841
+        width: 553
+        height: 587
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e744b6d3e1386dc0800000000000000
+      internalID: -3645609043726940188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_4
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 921
+        width: 554
+        height: 587
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2dbea43d69922b00800000000000000
+      internalID: 802372377939721517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_5
+      rect:
+        serializedVersion: 2
+        x: 2952
+        y: 1001
+        width: 549
+        height: 583
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 763fd9aed6ab86f90800000000000000
+      internalID: -6960108242850679961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_6
+      rect:
+        serializedVersion: 2
+        x: 3508
+        y: 1081
+        width: 549
+        height: 582
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0984fe5b3a24cf2b0800000000000000
+      internalID: -5549487369927833456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_7
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 0
+        width: 546
+        height: 587
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea632b5bc6366ae0800000000000000
+      internalID: -1556496374174618905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_8
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 79
+        width: 554
+        height: 587
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7015d353a980630800000000000000
+      internalID: 3893531431314458534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_9
+      rect:
+        serializedVersion: 2
+        x: 1837
+        y: 239
+        width: 549
+        height: 575
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36af432d2e6ce4230800000000000000
+      internalID: 3625053427571423843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_10
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 319
+        width: 554
+        height: 587
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd524c9e65ad0bd0800000000000000
+      internalID: -2662289910219514411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_11
+      rect:
+        serializedVersion: 2
+        x: 2952
+        y: 395
+        width: 549
+        height: 587
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47553416f26d898e0800000000000000
+      internalID: -1686362561466641036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cubeman_logo_03_12
+      rect:
+        serializedVersion: 2
+        x: 3508
+        y: 479
+        width: 549
+        height: 545
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97e9d6c0569220a70800000000000000
+      internalID: 8791634936557575801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cubeman_logo_03_0: -6312255789506886075
+      Cubeman_logo_03_1: -8189528211734033848
+      Cubeman_logo_03_10: -2662289910219514411
+      Cubeman_logo_03_11: -1686362561466641036
+      Cubeman_logo_03_12: 8791634936557575801
+      Cubeman_logo_03_2: -5976972056130795131
+      Cubeman_logo_03_3: -3645609043726940188
+      Cubeman_logo_03_4: 802372377939721517
+      Cubeman_logo_03_5: -6960108242850679961
+      Cubeman_logo_03_6: -5549487369927833456
+      Cubeman_logo_03_7: -1556496374174618905
+      Cubeman_logo_03_8: 3893531431314458534
+      Cubeman_logo_03_9: 3625053427571423843
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

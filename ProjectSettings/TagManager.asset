@@ -15,6 +15,7 @@ TagManager:
   - Currency
   - PoolReset
   - Boss
+  - SpawnPoint
   layers:
   - Default
   - TransparentFX

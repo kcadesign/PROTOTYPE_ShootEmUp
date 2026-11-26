@@ -8,7 +8,7 @@ public class HandleDeath : MonoBehaviour
     public UnityEvent OnCollateralDamage;
     public static event Action OnEnemyDeath;
     public static event Action OnBossDeath;
-    private bool _isDead = false;
+    //private bool _isDead = false;
     private Health _health;
 
     private void Awake()
@@ -18,9 +18,9 @@ public class HandleDeath : MonoBehaviour
 
     private void Update()
     {
-        if(_health.GetHealth() <= 0 && !_isDead)
+        if(_health.GetHealth() <= 0 /*&& !_isDead*/)
         {
-            _isDead = true;
+            //_isDead = true;
             OnDeath?.Invoke();
             //SignalDeath();
             //Debug.Log(gameObject.name + " has been disabled.");
@@ -56,7 +56,7 @@ public class HandleDeath : MonoBehaviour
     public void CollateralDamage()
     {
         Debug.Log("Collateral damage received by " + gameObject.name);
-        _isDead = true;
+        //_isDead = true;
         OnCollateralDamage?.Invoke();
         gameObject.SetActive(false);
     }

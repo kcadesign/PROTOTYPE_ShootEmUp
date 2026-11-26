@@ -69,12 +69,12 @@ public class Jump : MonoBehaviour
 
         _wallJump = GetComponent<WallJump>();
 
-        RecalculateJumpPhysics();
     }
 
     private void OnEnable()
     {
         DoubleBoostJump.OnDoubleBoostJump += DoubleBoostJump_OnDoubleBoostJump;
+        RecalculateJumpPhysics();
     }
 
     private void OnDisable()
