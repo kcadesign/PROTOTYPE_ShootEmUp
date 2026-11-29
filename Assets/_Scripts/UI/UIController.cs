@@ -43,8 +43,11 @@ public class UIController : MonoBehaviour
     private VisualElement _demoEndPanel;
 
     // Main menu
+    private Button _mainMenuFeedbackButton;
+    private Button _mainMenuWishlistButton;
     private Button _startGameButton;
     private Button _levelSelectButton;
+    private Button _mainMenuSettingsButton;
     private Button _exitGameButton;
 
     // Level select menu
@@ -73,11 +76,18 @@ public class UIController : MonoBehaviour
 
     // Pause menu
     private Button _resumeButton;
+    private Button _PauseMainMenuButton;
+    private Button _pauseExitGameButton;
     private InputAction _pause;
     private bool _isPauseMenuActive = false;
     private bool _canPause = false;
 
-
+    // Demo end menu
+    private Button _feedbackButton;
+    private Button _wishlistButton;
+    private Button _demoEndRestartButton;
+    private Button _demoEndMainMenuButton;
+    private Button _demoEndExitGameButton;
 
     [Header("Scene Transition")]
     public float TransitionLength = 1f;
@@ -99,8 +109,11 @@ public class UIController : MonoBehaviour
         _pausePanel = _uIDocument.rootVisualElement.Q<VisualElement>("PauseMenu");
         _demoEndPanel = _uIDocument.rootVisualElement.Q<VisualElement>("DemoEndMenu");
 
+        _mainMenuFeedbackButton = _uIDocument.rootVisualElement.Q<Button>("MainMenuFeedbackButton");
+        _mainMenuWishlistButton = _uIDocument.rootVisualElement.Q<Button>("MainMenuWishlistButton");
         _startGameButton = _uIDocument.rootVisualElement.Q<Button>("StartButton");
         _levelSelectButton = _uIDocument.rootVisualElement.Q<Button>("LevelSelectButton");
+        _mainMenuSettingsButton = _uIDocument.rootVisualElement.Q<Button>("MainMenuSettingsButton");
         _exitGameButton = _uIDocument.rootVisualElement.Q<Button>("ExitButton");
 
         _level1Button = _uIDocument.rootVisualElement.Q<Button>("Level01");
@@ -124,6 +137,14 @@ public class UIController : MonoBehaviour
         _mainMenu = _uIDocument.rootVisualElement.Q<Button>("MainMenuButton");
 
         _resumeButton = _uIDocument.rootVisualElement.Q<Button>("ResumeButton");
+        _PauseMainMenuButton = _uIDocument.rootVisualElement.Q<Button>("PauseMainMenuButton");
+        _pauseExitGameButton = _uIDocument.rootVisualElement.Q<Button>("PauseExitGameButton");
+
+        _feedbackButton = _uIDocument.rootVisualElement.Q<Button>("FeedbackButton");
+        _wishlistButton = _uIDocument.rootVisualElement.Q<Button>("WishlistButton");
+        _demoEndRestartButton = _uIDocument.rootVisualElement.Q<Button>("DemoEndRestartButton");
+        _demoEndMainMenuButton = _uIDocument.rootVisualElement.Q<Button>("DemoEndMainMenuButton");
+        _demoEndExitGameButton = _uIDocument.rootVisualElement.Q<Button>("DemoEndExitGameButton");
 
     }
 
@@ -133,8 +154,11 @@ public class UIController : MonoBehaviour
 
         HandleGameState.OnGameStateChanged += HandleGameState_OnGameStateChanged;
 
+        _mainMenuFeedbackButton.clicked += GoToFeedbackURL;
+        _mainMenuWishlistButton.clicked += GoToWishlistURL;
         _startGameButton.clicked += StartGameButton_Clicked;
         _levelSelectButton.clicked += LevelSelectButton_Clicked;
+
         _exitGameButton.clicked += ExitGameButton_Clicked;
 
         _level1Button.clicked += Level1Button_Clicked;
@@ -158,6 +182,14 @@ public class UIController : MonoBehaviour
         _mainMenu.clicked += MainMenuButton_Clicked;
 
         _resumeButton.clicked += ResumeButton_Clicked;
+        _PauseMainMenuButton.clicked += MainMenuButton_Clicked;
+        _pauseExitGameButton.clicked += ExitGameButton_Clicked;
+
+        _feedbackButton.clicked += GoToFeedbackURL;
+        _wishlistButton.clicked += GoToWishlistURL;
+        _demoEndRestartButton.clicked += RetryButton_clicked;
+        _demoEndMainMenuButton.clicked += MainMenuButton_Clicked;
+        _demoEndExitGameButton.clicked += ExitGameButton_Clicked;
 
         LevelEnd.OnPlayerEnterLevelEnd += LevelEnd_OnPlayerEnterLevelEnd;
         HandleDeath.OnBossDeath += HandleDeath_OnBossDeath;
@@ -171,6 +203,8 @@ public class UIController : MonoBehaviour
 
         HandleGameState.OnGameStateChanged -= HandleGameState_OnGameStateChanged;
 
+        _mainMenuFeedbackButton.clicked -= GoToFeedbackURL;
+        _mainMenuWishlistButton.clicked -= GoToWishlistURL;
         _startGameButton.clicked -= StartGameButton_Clicked;
         _levelSelectButton.clicked -= LevelSelectButton_Clicked;
         _exitGameButton.clicked -= ExitGameButton_Clicked;
@@ -194,6 +228,17 @@ public class UIController : MonoBehaviour
 
         _retryButton.clicked -= RetryButton_clicked;
         _mainMenu.clicked -= MainMenuButton_Clicked;
+
+        _resumeButton.clicked -= ResumeButton_Clicked;
+        _PauseMainMenuButton.clicked -= MainMenuButton_Clicked;
+        _pauseExitGameButton.clicked -= ExitGameButton_Clicked;
+
+        _feedbackButton.clicked -= GoToFeedbackURL;
+        _wishlistButton.clicked -= GoToWishlistURL;
+        _demoEndRestartButton.clicked -= RetryButton_clicked;
+        _demoEndMainMenuButton.clicked -= MainMenuButton_Clicked;
+        _demoEndExitGameButton.clicked -= ExitGameButton_Clicked;
+
 
         _resumeButton.clicked -= ResumeButton_Clicked;
 
@@ -306,11 +351,7 @@ public class UIController : MonoBehaviour
         OnExitButtonPressed?.Invoke();
         Debug.Log("Exit Game button clicked, event invoked.");
         // exit game in build, stop play mode in editor
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-                        Application.Quit();
-#endif
+        ExitGame();
     }
 
     // level select for debug only
@@ -580,5 +621,24 @@ public class UIController : MonoBehaviour
         }
         // set the panelToShow to display flex
         panelToShow.style.display = DisplayStyle.Flex;
+    }
+
+    private static void ExitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+                        Application.Quit();
+#endif
+    }
+
+    private void GoToFeedbackURL()
+    {
+        Application.OpenURL("https://docs.google.com/forms/d/e/1FAIpQLSdK5uCWNN2ZB1BtHCpa-almDtcnXEiznWxrKDvu8oomTZYBug/viewform?usp=publish-editor");
+    }
+
+    private void GoToWishlistURL()
+    {
+        Application.OpenURL("https://store.steampowered.com/app/4988120/CUBEMAN_IS_REAL/");
     }
 }

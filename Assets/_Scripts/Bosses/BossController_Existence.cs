@@ -116,15 +116,15 @@ public class BossController_Existence : MonoBehaviour
                 SetPhase1Nodes();
                 SetVulnerable(false);
                 _animator.SetInteger(_phaseHash, 1);
-                _animator.SetBool("Phase2", false);
-                _animator.SetBool("Phase3", false);
+                //_animator.SetBool("Phase2", false);
+                //_animator.SetBool("Phase3", false);
                 break;
             case BossPhase.Phase2:
                 _animator.SetTrigger("TookDamage");
                 SetVulnerable(false);
                 _animator.SetInteger(_phaseHash, 2);
-                _animator.SetBool("Phase2", true);
-                _animator.SetBool("Phase3", false);
+                //_animator.SetBool("Phase2", true);
+                //_animator.SetBool("Phase3", false);
 
                 // Phase 2 nodes should be set active and all others inactive
                 _currentNodes = Phase2Nodes;
@@ -135,8 +135,8 @@ public class BossController_Existence : MonoBehaviour
                 _animator.SetTrigger("TookDamage");
                 SetVulnerable(false);
                 _animator.SetInteger(_phaseHash, 3);
-                _animator.SetBool("Phase2", false);
-                _animator.SetBool("Phase3", true);
+                //_animator.SetBool("Phase2", false);
+                //_animator.SetBool("Phase3", true);
 
                 // Phase 3 nodes should be set active and all others inactive
                 _currentNodes = Phase3Nodes;

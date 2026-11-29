@@ -49,12 +49,26 @@ public class Dash : MonoBehaviour
         _playerGround = GetComponent<PlayerGround>();
         _playerMovement = GetComponent<PlayerMovement>();
         _playerStamina = GetComponent<Stamina>();
+
+        _defaultGravityScale = _playerRigidbody.gravityScale;
     }
 
-    private void Start()
+    private void OnEnable()
     {
-
+        _playerRigidbody.gravityScale = _defaultGravityScale;
     }
+
+    private void OnDisable()
+    {
+        _desireDash = false;
+        _canDash = true;
+        _isDashing = false;
+    }
+
+    //private void Start()
+    //{
+
+        //}
 
     private void Update()
     {
