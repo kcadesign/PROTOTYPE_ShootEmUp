@@ -16,14 +16,14 @@ public class CardManager : MonoBehaviour
     {
         HandleGameState.OnGameStateChanged += HandleGameState_OnGameStateChanged;
 
-        UIController.OnCardSelected += UIController_OnCardSelected;
+        BoonChoiceUI.OnCardSelected += BoonChoiceUI_OnCardSelected;
     }
 
     private void OnDisable()
     {
         HandleGameState.OnGameStateChanged -= HandleGameState_OnGameStateChanged;
 
-        UIController.OnCardSelected -= UIController_OnCardSelected;
+        BoonChoiceUI.OnCardSelected -= BoonChoiceUI_OnCardSelected;
 
 
     }
@@ -78,7 +78,7 @@ public class CardManager : MonoBehaviour
 
     }
 
-    private void UIController_OnCardSelected(int cardNumber)
+    private void BoonChoiceUI_OnCardSelected(int cardNumber)
     {
         switch (cardNumber)
         {

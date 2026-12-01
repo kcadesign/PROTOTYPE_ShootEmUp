@@ -8,7 +8,7 @@
             </ui:VisualElement>
             <ui:Button text="START GAME" name="StartButton" selectable="true" enabled="true" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px;"/>
             <ui:Button text="SELECT LEVEL (DEBUG)" name="LevelSelectButton" selectable="true" focusable="true" enabled="true" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px;"/>
-            <ui:Button text="SETTINGS" name="MainMenuSettingsButton" selectable="true" focusable="true" enabled="true" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px; display: none;"/>
+            <ui:Button text="SETTINGS" name="MainMenuSettingsButton" selectable="true" focusable="true" enabled="true" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px; display: flex;"/>
             <ui:Button text="EXIT" name="ExitButton" selectable="true" focusable="true" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px;"/>
         </ui:VisualElement>
     </ui:VisualElement>
@@ -20,6 +20,34 @@
             <ui:Button text="WORLD 1-BOSS" name="Level04" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: 75%; max-height: 75px;"/>
             <ui:Button text="LEVEL 05" name="Level05" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: 75%; max-height: 75px; display: none;"/>
             <ui:Button text="BACK" name="BackButton" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: 75%; max-height: 75px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="SettingsMenu" style="flex-grow: 1; background-color: rgb(0, 0, 255); width: 100%; height: 100%; align-content: auto; justify-content: center; display: none; visibility: visible; flex-direction: row;">
+        <ui:VisualElement name="ButtonContainer" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px; scale: 1 1; justify-content: center; align-self: center; align-content: center; align-items: flex-start; width: 25%; height: 100%; aspect-ratio: auto; max-height: 100%; max-width: 25%; min-height: 0; min-width: 0%; flex-direction: column;">
+            <ui:Button text="CONTROLS" name="ControlSettingButton" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px;"/>
+            <ui:Button text="GAMEPLAY" name="GameplaySettingButton" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px;"/>
+            <ui:Button text="GRAPHICS" name="GraphicsSettingButton" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px;"/>
+            <ui:Button text="SOUND" name="SoundSettingButton" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px;"/>
+            <ui:Button text="LANGUAGE" name="LanguageSettingButton" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px;"/>
+            <ui:Button text="BACK" name="BackSettingButton" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 30%; width: 100%; aspect-ratio: auto; max-width: none; max-height: 75px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="ContentContainer" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; scale: 1 1; justify-content: center; align-self: center; align-content: center; align-items: center; width: 100%; height: 100%; aspect-ratio: auto; max-height: 100%; max-width: 100%; min-height: 0; min-width: 0%; flex-direction: column;">
+            <ui:VisualElement name="ControlSettingsContent" style="flex-grow: 1; width: 100%; height: 100%; padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px; display: flex; visibility: visible;">
+                <ui:Label text="JUMP" name="JumpLabel" class="label"/>
+                <ui:Label text="DASH" name="DashLabel" class="label"/>
+                <ui:Label text="GRAPPLE" name="GrappleLabel" class="label"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="GameplaySettingsContent" style="flex-grow: 1; width: 100%; height: 100%; padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px; display: none;">
+                <ui:VisualElement name="ResetProgressContainer" style="flex-grow: 1; flex-direction: row; justify-content: flex-start; height: auto; align-content: auto; align-items: flex-start;">
+                    <ui:Label text="RESET PROGRESS" name="ResetProgressLabel" class="label" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 24px; padding-bottom: 0; padding-left: 0; width: auto; max-width: none; height: 64px; justify-content: flex-start; -unity-text-align: middle-left;"/>
+                    <ui:Button text="RESET" name="ResetButton" parse-escape-sequences="true" class="button" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; height: 64px; width: 20%; aspect-ratio: auto; max-width: 75%; max-height: 75px;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="GraphicsSettingsContent" style="flex-grow: 1; width: 100%; height: 100%; padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px; display: none;">
+                <ui:VisualElement name="FramerateContainer" style="flex-grow: 1; flex-direction: row; justify-content: flex-start; height: auto; align-content: auto; align-items: flex-start;">
+                    <ui:Label text="FRAMERATE" name="FramerateLabel" class="label" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 24px; padding-bottom: 0; padding-left: 0; width: auto; max-width: none; height: 64px; justify-content: flex-start; -unity-text-align: middle-left;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="HUD" style="flex-grow: 1; visibility: visible; margin-top: 0; margin-right: 24px; margin-bottom: 0; margin-left: 24px; background-color: rgba(0, 255, 8, 0); justify-content: space-evenly; align-self: stretch; display: none;">

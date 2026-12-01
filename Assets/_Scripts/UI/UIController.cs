@@ -7,19 +7,10 @@ using UnityEngine.UIElements;
 
 public class UIController : MonoBehaviour
 {
-    public static event Action OnStartGameButtonPressed;
-    public static event Action<string> OnLevelSelected;
-    public static event Action OnExitButtonPressed;
-
     public static event Action OnToggleAirJumpPressed;
     public static event Action OnAddAirJumpPressed;
     public static event Action OnResetButtonPressed;
     public static event Action OnZone2ButtonPressed;
-
-    public static event Action OnRetryButtonPressed;
-    public static event Action OnMainMenuButtonPressed;
-
-    public static event Action<int> OnCardSelected; // Pass the index of the selected card (0, 1, or 2)
 
     public static event Action OnNextLevelRequested;
     public static event Action OnSceneReloadRequested;
@@ -42,37 +33,11 @@ public class UIController : MonoBehaviour
     private VisualElement _pausePanel;
     private VisualElement _demoEndPanel;
 
-    // Main menu
-    private Button _mainMenuFeedbackButton;
-    private Button _mainMenuWishlistButton;
-    private Button _startGameButton;
-    private Button _levelSelectButton;
-    private Button _mainMenuSettingsButton;
-    private Button _exitGameButton;
-
-    // Level select menu
-    private Button _level1Button;
-    private Button _level2Button;
-    private Button _level3Button;
-    private Button _level4Button;
-    private Button _level5Button;
-    private Button _backButton;
-
     // HUD
     private Button _toggleAirJumpButton;
     private Button _addAirJumpButton;
     private Button _zone2Button;
     private Button _resetButton;
-
-    // Boon choice menu
-    private Button _choice1Button;
-    private Button _choice2Button;
-    private Button _choice3Button;
-    private Button _skipChoiceButton;
-
-    // Run end menu
-    private Button _retryButton;
-    private Button _mainMenu;
 
     // Pause menu
     private Button _resumeButton;
@@ -109,32 +74,10 @@ public class UIController : MonoBehaviour
         _pausePanel = _uIDocument.rootVisualElement.Q<VisualElement>("PauseMenu");
         _demoEndPanel = _uIDocument.rootVisualElement.Q<VisualElement>("DemoEndMenu");
 
-        _mainMenuFeedbackButton = _uIDocument.rootVisualElement.Q<Button>("MainMenuFeedbackButton");
-        _mainMenuWishlistButton = _uIDocument.rootVisualElement.Q<Button>("MainMenuWishlistButton");
-        _startGameButton = _uIDocument.rootVisualElement.Q<Button>("StartButton");
-        _levelSelectButton = _uIDocument.rootVisualElement.Q<Button>("LevelSelectButton");
-        _mainMenuSettingsButton = _uIDocument.rootVisualElement.Q<Button>("MainMenuSettingsButton");
-        _exitGameButton = _uIDocument.rootVisualElement.Q<Button>("ExitButton");
-
-        _level1Button = _uIDocument.rootVisualElement.Q<Button>("Level01");
-        _level2Button = _uIDocument.rootVisualElement.Q<Button>("Level02");
-        _level3Button = _uIDocument.rootVisualElement.Q<Button>("Level03");
-        _level4Button = _uIDocument.rootVisualElement.Q<Button>("Level04");
-        _level5Button = _uIDocument.rootVisualElement.Q<Button>("Level05");
-        _backButton = _uIDocument.rootVisualElement.Q<Button>("BackButton");
-
         _toggleAirJumpButton = _uIDocument.rootVisualElement.Q<Button>("ToggleAirJump");
         _addAirJumpButton = _uIDocument.rootVisualElement.Q<Button>("AddAirJump");
         _resetButton = _uIDocument.rootVisualElement.Q<Button>("ResetButton");
         _zone2Button = _uIDocument.rootVisualElement.Q<Button>("Zone2Button");
-
-        _choice1Button = _uIDocument.rootVisualElement.Q<Button>("Choice1Button");
-        _choice2Button = _uIDocument.rootVisualElement.Q<Button>("Choice2Button");
-        _choice3Button = _uIDocument.rootVisualElement.Q<Button>("Choice3Button");
-        _skipChoiceButton = _uIDocument.rootVisualElement.Q<Button>("SkipButton");
-
-        _retryButton = _uIDocument.rootVisualElement.Q<Button>("RetryButton");
-        _mainMenu = _uIDocument.rootVisualElement.Q<Button>("MainMenuButton");
 
         _resumeButton = _uIDocument.rootVisualElement.Q<Button>("ResumeButton");
         _PauseMainMenuButton = _uIDocument.rootVisualElement.Q<Button>("PauseMainMenuButton");
@@ -154,41 +97,30 @@ public class UIController : MonoBehaviour
 
         HandleGameState.OnGameStateChanged += HandleGameState_OnGameStateChanged;
 
-        _mainMenuFeedbackButton.clicked += GoToFeedbackURL;
-        _mainMenuWishlistButton.clicked += GoToWishlistURL;
-        _startGameButton.clicked += StartGameButton_Clicked;
-        _levelSelectButton.clicked += LevelSelectButton_Clicked;
+        MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartButtonPressed;
+        MainMenuUI.OnLevelSelectButtonPressed += MainMenuUI_OnLevelSelectButtonPressed;
 
-        _exitGameButton.clicked += ExitGameButton_Clicked;
+        LevelSelectUI.OnLevelSelected += LevelSelectUI_OnLevelSelected;
 
-        _level1Button.clicked += Level1Button_Clicked;
-        _level2Button.clicked += Level2Button_Clicked;
-        _level3Button.clicked += Level3Button_Clicked;
-        _level4Button.clicked += Level4Button_Clicked;
-        _level5Button.clicked += Level5Button_Clicked;
-        _backButton.clicked += BackButton_Clicked;
+        BoonChoiceUI.OnCardSelected += BoonChoiceUI_OnCardSelected;
+        BoonChoiceUI.OnSkipChoice += BoonChoiceUI_OnSkipChoice;
+
+        RunEndMenuUI.OnRetryButtonPressed += RunEndMenuUI_OnRetryButtonPressed;
+        RunEndMenuUI.OnMainMenuButtonPressed += RunEndMenuUI_OnMainMenuButtonPressed;
 
         _toggleAirJumpButton.clicked += ToggleAirJumpButton_Clicked;
         _addAirJumpButton.clicked += AddAirJumpButton_Clicked;
         _resetButton.clicked += ResetButton_clicked;
         _zone2Button.clicked += Zone2Button_clicked;
 
-        _choice1Button.clicked += Choice1Button_Clicked;
-        _choice2Button.clicked += Choice2Button_Clicked;
-        _choice3Button.clicked += Choice3Button_Clicked;
-        _skipChoiceButton.clicked += SkipChoiceButton_Clicked;
-
-        _retryButton.clicked += RetryButton_clicked;
-        _mainMenu.clicked += MainMenuButton_Clicked;
-
         _resumeButton.clicked += ResumeButton_Clicked;
-        _PauseMainMenuButton.clicked += MainMenuButton_Clicked;
+        _PauseMainMenuButton.clicked += RunEndMenuUI_OnMainMenuButtonPressed;
         _pauseExitGameButton.clicked += ExitGameButton_Clicked;
 
         _feedbackButton.clicked += GoToFeedbackURL;
         _wishlistButton.clicked += GoToWishlistURL;
-        _demoEndRestartButton.clicked += RetryButton_clicked;
-        _demoEndMainMenuButton.clicked += MainMenuButton_Clicked;
+        _demoEndRestartButton.clicked += RunEndMenuUI_OnRetryButtonPressed;
+        _demoEndMainMenuButton.clicked += RunEndMenuUI_OnMainMenuButtonPressed;
         _demoEndExitGameButton.clicked += ExitGameButton_Clicked;
 
         LevelEnd.OnPlayerEnterLevelEnd += LevelEnd_OnPlayerEnterLevelEnd;
@@ -203,42 +135,31 @@ public class UIController : MonoBehaviour
 
         HandleGameState.OnGameStateChanged -= HandleGameState_OnGameStateChanged;
 
-        _mainMenuFeedbackButton.clicked -= GoToFeedbackURL;
-        _mainMenuWishlistButton.clicked -= GoToWishlistURL;
-        _startGameButton.clicked -= StartGameButton_Clicked;
-        _levelSelectButton.clicked -= LevelSelectButton_Clicked;
-        _exitGameButton.clicked -= ExitGameButton_Clicked;
+        MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartButtonPressed;
+        MainMenuUI.OnLevelSelectButtonPressed -= MainMenuUI_OnLevelSelectButtonPressed;
 
-        _level1Button.clicked -= Level1Button_Clicked;
-        _level2Button.clicked -= Level2Button_Clicked;
-        _level3Button.clicked -= Level3Button_Clicked;
-        _level4Button.clicked -= Level4Button_Clicked;
-        _level5Button.clicked -= Level5Button_Clicked;
-        _backButton.clicked -= BackButton_Clicked;
+        LevelSelectUI.OnLevelSelected -= LevelSelectUI_OnLevelSelected;
+
+        BoonChoiceUI.OnCardSelected -= BoonChoiceUI_OnCardSelected;
+        BoonChoiceUI.OnSkipChoice -= BoonChoiceUI_OnSkipChoice;
+
+        RunEndMenuUI.OnRetryButtonPressed -= RunEndMenuUI_OnRetryButtonPressed;
+        RunEndMenuUI.OnMainMenuButtonPressed -= RunEndMenuUI_OnMainMenuButtonPressed;
 
         _toggleAirJumpButton.clicked -= ToggleAirJumpButton_Clicked;
         _addAirJumpButton.clicked -= AddAirJumpButton_Clicked;
         _resetButton.clicked -= ResetButton_clicked;
         _zone2Button.clicked -= Zone2Button_clicked;
 
-        _choice1Button.clicked -= Choice1Button_Clicked;
-        _choice2Button.clicked -= Choice2Button_Clicked;
-        _choice3Button.clicked -= Choice3Button_Clicked;
-        _skipChoiceButton.clicked -= SkipChoiceButton_Clicked;
-
-        _retryButton.clicked -= RetryButton_clicked;
-        _mainMenu.clicked -= MainMenuButton_Clicked;
-
         _resumeButton.clicked -= ResumeButton_Clicked;
-        _PauseMainMenuButton.clicked -= MainMenuButton_Clicked;
+        _PauseMainMenuButton.clicked -= RunEndMenuUI_OnMainMenuButtonPressed;
         _pauseExitGameButton.clicked -= ExitGameButton_Clicked;
 
         _feedbackButton.clicked -= GoToFeedbackURL;
         _wishlistButton.clicked -= GoToWishlistURL;
-        _demoEndRestartButton.clicked -= RetryButton_clicked;
-        _demoEndMainMenuButton.clicked -= MainMenuButton_Clicked;
+        _demoEndRestartButton.clicked -= RunEndMenuUI_OnRetryButtonPressed;
+        _demoEndMainMenuButton.clicked -= RunEndMenuUI_OnMainMenuButtonPressed;
         _demoEndExitGameButton.clicked -= ExitGameButton_Clicked;
-
 
         _resumeButton.clicked -= ResumeButton_Clicked;
 
@@ -251,12 +172,11 @@ public class UIController : MonoBehaviour
     private void Start()
     {
         StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
-        SetButtonFocus("StartButton");
     }
 
     private void SetButtonFocus(string buttonName)
     {
-        GetComponent<UIDocument>().rootVisualElement.Q<VisualElement>(buttonName).Focus();
+        _uIDocument.rootVisualElement.Q<VisualElement>(buttonName).Focus();
     }
 
     private void Update()
@@ -333,61 +253,20 @@ public class UIController : MonoBehaviour
         }
     }
 
-    private void StartGameButton_Clicked()
+    private void MainMenuUI_OnStartButtonPressed()
     {
-        OnStartGameButtonPressed?.Invoke();
         StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
-        Debug.Log("Start Game button clicked");
     }
 
-    private void LevelSelectButton_Clicked()
+    private void MainMenuUI_OnLevelSelectButtonPressed()
     {
         StartCoroutine(Transition(_levelSelectPanel, TransitionLength, TransitionHoldLength));
-        Debug.Log("Level Select button clicked");
     }
 
-    private void ExitGameButton_Clicked()
+    private void LevelSelectUI_OnLevelSelected(string levelName)
     {
-        OnExitButtonPressed?.Invoke();
-        Debug.Log("Exit Game button clicked, event invoked.");
-        // exit game in build, stop play mode in editor
-        ExitGame();
-    }
-
-    // level select for debug only
-    private void Level1Button_Clicked()
-    {
-        OnStartGameButtonPressed?.Invoke();
+        Debug.Log($"Level selected: {levelName}");
         StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
-        Debug.Log("Level 1 button clicked");
-    }
-
-    private void Level2Button_Clicked()
-    {
-        OnLevelSelected?.Invoke("Level_GenerationTest1-2");
-        StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
-        Debug.Log("Level 2 button clicked");
-    }
-
-    private void Level3Button_Clicked()
-    {
-        OnLevelSelected?.Invoke("Level_GenerationTest1-3");
-        StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
-        Debug.Log("Level 3 button clicked");
-    }
-
-    private void Level4Button_Clicked()
-    {
-        OnLevelSelected?.Invoke("Level_World1Boss");
-        StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
-        Debug.Log("Level 4 button clicked");
-    }
-
-    private void Level5Button_Clicked()
-    {
-        OnLevelSelected?.Invoke("05Escape");
-        StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
-        Debug.Log("Level 5 button clicked");
     }
 
     private void BackButton_Clicked()
@@ -395,6 +274,7 @@ public class UIController : MonoBehaviour
         StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
         Debug.Log("Back button clicked");
     }
+
 
     private void ToggleAirJumpButton_Clicked()
     {
@@ -421,64 +301,28 @@ public class UIController : MonoBehaviour
         Debug.Log("Zone 2 button clicked, event invoked.");
     }
 
-    private void Choice1Button_Clicked()
+    private void BoonChoiceUI_OnCardSelected(int cardIndex)
     {
-        int card1Cost = CardUIData.GetCardCost(0);
-        if (card1Cost > PlayerStatsData.GetCurrentCurrency())
-        {
-            Debug.Log("Not enough currency to purchase Card 1");
-            return;
-        }
-        Debug.Log("Choice 1 button clicked");
-        OnCardSelected?.Invoke(0); // Invoke the event with the index of the selected card
-        PlayerStatsData.SubtractFromCurrentCurrency(card1Cost); // subtract used currency from player stats
+        Debug.Log($"Card selected: {cardIndex}");
         StartCoroutine(Transition(OnNextLevelRequested, _HUDPanel, TransitionLength, TransitionHoldLength));
     }
 
-    private void Choice2Button_Clicked()
+    private void BoonChoiceUI_OnSkipChoice()
     {
-        int card2Cost = CardUIData.GetCardCost(1);
-        if (card2Cost > PlayerStatsData.GetCurrentCurrency())
-        {
-            Debug.Log("Not enough currency to purchase Card 2");
-            return;
-        }
-        Debug.Log("Choice 2 button clicked");
-        OnCardSelected?.Invoke(1); // Invoke the event with the index of the selected card
-        PlayerStatsData.SubtractFromCurrentCurrency(card2Cost); // subtract used currency from player stats
+        Debug.Log("Skip choice button clicked");
         StartCoroutine(Transition(OnNextLevelRequested, _HUDPanel, TransitionLength, TransitionHoldLength));
     }
 
-    private void Choice3Button_Clicked()
+    private void RunEndMenuUI_OnRetryButtonPressed()
     {
-        int card3Cost = CardUIData.GetCardCost(2);
-        if (card3Cost > PlayerStatsData.GetCurrentCurrency())
-        {
-            Debug.Log("Not enough currency to purchase Card 3");
-            return;
-        }
-        Debug.Log("Choice 3 button clicked");
-        OnCardSelected?.Invoke(2); // Invoke the event with the index of the selected card
-        PlayerStatsData.SubtractFromCurrentCurrency(card3Cost); // subtract used currency from player stats
-        StartCoroutine(Transition(OnNextLevelRequested, _HUDPanel, TransitionLength, TransitionHoldLength));
+        StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
+        Debug.Log("Transitioning to HUD panel.");
     }
 
-    private void SkipChoiceButton_Clicked()
+    private void RunEndMenuUI_OnMainMenuButtonPressed()
     {
-        Debug.Log("Skip Choice button clicked");
-        StartCoroutine(Transition(OnNextLevelRequested, _HUDPanel, TransitionLength, TransitionHoldLength));
-    }
-
-    private void RetryButton_clicked()
-    {
-        StartCoroutine(Transition(OnRetryButtonPressed, _HUDPanel, TransitionLength, TransitionHoldLength));
-        Debug.Log("Retry button clicked, event invoked.");
-    }
-
-    private void MainMenuButton_Clicked()
-    {
-        Debug.Log("Main Menu button clicked, event invoked.");
-        StartCoroutine(Transition(OnMainMenuButtonPressed, _mainMenuPanel, TransitionLength, TransitionHoldLength));
+        StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
+        Debug.Log("Transitioning to main menu panel.");
     }
 
     private void ResumeButton_Clicked()
@@ -488,6 +332,15 @@ public class UIController : MonoBehaviour
         OnPauseMenuActive?.Invoke(false);
         _isPauseMenuActive = false;
     }
+
+    private void ExitGameButton_Clicked()
+    {
+        //OnExitButtonPressed?.Invoke();
+        Debug.Log("Exit Game button clicked, event invoked.");
+        // exit game in build, stop play mode in editor
+        ExitGame();
+    }
+
 
     private void LevelEnd_OnPlayerEnterLevelEnd()
     {

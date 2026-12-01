@@ -255,4 +255,5 @@
     font-size: 30px;
     color: rgb(255, 255, 255);
     -unity-font-style: bold;
+    -unity-font-definition: url("project://database/Assets/Artwork/UI/Fonts/Roboto-Bold.ttf?fileID=12800000&guid=8daaecd7539ddaa478b3bc91729316fa&type=3#Roboto-Bold");
 }

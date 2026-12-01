@@ -34,11 +34,11 @@ public class SceneController : MonoBehaviour
         //TutorialInput.OnSubmitPressedEvent += TutorialInput_OnSubmitPressedEvent;
         //HandleGameState.OnSceneReloadRequested += HandleGameState_OnSceneReloadRequested;
 
-        UIController.OnStartGameButtonPressed += UIController_OnStartGameButtonPressed;
-        UIController.OnLevelSelected += UIController_OnLevelSelected;
-        UIController.OnRetryButtonPressed += UIController_OnRetryButtonPressed;
-        UIController.OnMainMenuButtonPressed += UIController_OnMainMenuButtonPressed;
-        UIController.OnNextLevelRequested += UIController_OnNextLevelRequested;
+        MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartGameButtonPressed;
+        LevelSelectUI.OnLevelSelected += LevelSelectUI_OnLevelSelected;
+        RunEndMenuUI.OnRetryButtonPressed += UIController_OnRetryButtonPressed;
+        RunEndMenuUI.OnMainMenuButtonPressed += RunEndMenuUI_OnMainMenuButtonPressed;
+        UIController.OnNextLevelRequested += RunEndMenuUI_OnNextLevelRequested;
         UIController.OnSceneReloadRequested += UIController_OnSceneReloadRequested;
 
         LevelEnd.OnPlayerEnterLevelEnd += LevelEnd_OnPlayerEnterLevelEnd;
@@ -50,11 +50,11 @@ public class SceneController : MonoBehaviour
         //TutorialInput.OnSubmitPressedEvent -= TutorialInput_OnSubmitPressedEvent;
         //HandleGameState.OnSceneReloadRequested -= HandleGameState_OnSceneReloadRequested;
 
-        UIController.OnStartGameButtonPressed -= UIController_OnStartGameButtonPressed;
-        UIController.OnLevelSelected -= UIController_OnLevelSelected;
-        UIController.OnRetryButtonPressed -= UIController_OnRetryButtonPressed;
-        UIController.OnMainMenuButtonPressed -= UIController_OnMainMenuButtonPressed;
-        UIController.OnNextLevelRequested -= UIController_OnNextLevelRequested;
+        MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartGameButtonPressed;
+        LevelSelectUI.OnLevelSelected -= LevelSelectUI_OnLevelSelected;
+        RunEndMenuUI.OnRetryButtonPressed -= UIController_OnRetryButtonPressed;
+        RunEndMenuUI.OnMainMenuButtonPressed -= RunEndMenuUI_OnMainMenuButtonPressed;
+        UIController.OnNextLevelRequested -= RunEndMenuUI_OnNextLevelRequested;
         UIController.OnSceneReloadRequested -= UIController_OnSceneReloadRequested;
 
         LevelEnd.OnPlayerEnterLevelEnd -= LevelEnd_OnPlayerEnterLevelEnd;
@@ -98,7 +98,7 @@ public class SceneController : MonoBehaviour
         }
     }
 
-    private async void UIController_OnStartGameButtonPressed()
+    private async void MainMenuUI_OnStartGameButtonPressed()
     {
         try
         {
@@ -139,7 +139,7 @@ public class SceneController : MonoBehaviour
         }
     }
 
-    private async void UIController_OnLevelSelected(string sceneName) // DEBUG only
+    private async void LevelSelectUI_OnLevelSelected(string sceneName) // DEBUG only
     {
         await LoadLevelAdditive(sceneName);
     }
@@ -159,7 +159,7 @@ public class SceneController : MonoBehaviour
 
     }
 
-    private async void UIController_OnMainMenuButtonPressed()
+    private async void RunEndMenuUI_OnMainMenuButtonPressed()
     {
         UnloadActiveScene();
     }
@@ -214,7 +214,7 @@ public class SceneController : MonoBehaviour
         }
     }
 
-    private async void UIController_OnNextLevelRequested()
+    private async void RunEndMenuUI_OnNextLevelRequested()
     {
         Debug.Log($"Next level requested: {_nextSceneToLoad}");
         if (!_isSceneToLoad)

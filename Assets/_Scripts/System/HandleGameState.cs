@@ -39,8 +39,8 @@ public class HandleGameState : MonoBehaviour
         SignalDemoEnd.OnEnterDemoEnd += SignalDemoEnd_OnEnterDemoEnd;
         SignalDemoEnd.OnExitDemoEnd += SignalDemoEnd_OnExitDemoEnd;
         HandlePlayerDeath.OnPlayerDeath += HandlePlayerDeath_OnPlayerDeath;
-        UIController.OnMainMenuButtonPressed += UIController_OnMainMenuButtonPressed;
-        UIController.OnRetryButtonPressed += UIController_OnRetryButtonPressed;
+        RunEndMenuUI.OnMainMenuButtonPressed += RunEndMenuUI_OnMainMenuButtonPressed;
+        RunEndMenuUI.OnRetryButtonPressed += RunEndMenuUI_OnRetryButtonPressed;
         UIController.OnPauseMenuActive += UIController_OnPauseMenuActive;
 
         SceneController.OnNoMoreLevels += SceneController_OnNoMoreLevels;
@@ -57,8 +57,8 @@ public class HandleGameState : MonoBehaviour
         SignalDemoEnd.OnEnterDemoEnd -= SignalDemoEnd_OnEnterDemoEnd;
         SignalDemoEnd.OnExitDemoEnd -= SignalDemoEnd_OnExitDemoEnd;
         HandlePlayerDeath.OnPlayerDeath -= HandlePlayerDeath_OnPlayerDeath;
-        UIController.OnMainMenuButtonPressed -= UIController_OnMainMenuButtonPressed;
-        UIController.OnRetryButtonPressed -= UIController_OnRetryButtonPressed;
+        RunEndMenuUI.OnMainMenuButtonPressed -= RunEndMenuUI_OnMainMenuButtonPressed;
+        RunEndMenuUI.OnRetryButtonPressed -= RunEndMenuUI_OnRetryButtonPressed;
         UIController.OnPauseMenuActive -= UIController_OnPauseMenuActive;
 
         SceneController.OnNoMoreLevels -= SceneController_OnNoMoreLevels;
@@ -107,13 +107,13 @@ public class HandleGameState : MonoBehaviour
         UpdateGameState(GameState.XPTally);
     }
 
-    private void UIController_OnMainMenuButtonPressed()
+    private void RunEndMenuUI_OnMainMenuButtonPressed()
     {
         UpdateGameState(GameState.GameRestart);
         UpdateGameState(GameState.PreGameMenu);
     }
 
-    private void UIController_OnRetryButtonPressed()
+    private void RunEndMenuUI_OnRetryButtonPressed()
     {
         UpdateGameState(GameState.GameRestart);
         UpdateGameState(GameState.LevelStart);
