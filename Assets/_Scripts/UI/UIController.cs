@@ -26,6 +26,7 @@ public class UIController : MonoBehaviour
     // Panels
     private VisualElement _mainMenuPanel;
     private VisualElement _levelSelectPanel;
+    private VisualElement _settingsPanel;
     private VisualElement _transitionPanel;
     private VisualElement _HUDPanel;
     private VisualElement _boonChoicePanel;
@@ -40,19 +41,9 @@ public class UIController : MonoBehaviour
     private Button _resetButton;
 
     // Pause menu
-    private Button _resumeButton;
-    private Button _PauseMainMenuButton;
-    private Button _pauseExitGameButton;
     private InputAction _pause;
     private bool _isPauseMenuActive = false;
     private bool _canPause = false;
-
-    // Demo end menu
-    private Button _feedbackButton;
-    private Button _wishlistButton;
-    private Button _demoEndRestartButton;
-    private Button _demoEndMainMenuButton;
-    private Button _demoEndExitGameButton;
 
     [Header("Scene Transition")]
     public float TransitionLength = 1f;
@@ -67,6 +58,8 @@ public class UIController : MonoBehaviour
 
         _mainMenuPanel = _uIDocument.rootVisualElement.Q<VisualElement>("MainMenu");
         _levelSelectPanel = _uIDocument.rootVisualElement.Q<VisualElement>("LevelSelectMenu");
+        _settingsPanel = _uIDocument.rootVisualElement.Q<VisualElement>("SettingsMenu");
+
         _transitionPanel = _uIDocument.rootVisualElement.Q<VisualElement>("Transition");
         _HUDPanel = _uIDocument.rootVisualElement.Q<VisualElement>("HUD");
         _XPPanel = _uIDocument.rootVisualElement.Q<VisualElement>("Experience");
@@ -78,17 +71,6 @@ public class UIController : MonoBehaviour
         _addAirJumpButton = _uIDocument.rootVisualElement.Q<Button>("AddAirJump");
         _resetButton = _uIDocument.rootVisualElement.Q<Button>("ResetButton");
         _zone2Button = _uIDocument.rootVisualElement.Q<Button>("Zone2Button");
-
-        _resumeButton = _uIDocument.rootVisualElement.Q<Button>("ResumeButton");
-        _PauseMainMenuButton = _uIDocument.rootVisualElement.Q<Button>("PauseMainMenuButton");
-        _pauseExitGameButton = _uIDocument.rootVisualElement.Q<Button>("PauseExitGameButton");
-
-        _feedbackButton = _uIDocument.rootVisualElement.Q<Button>("FeedbackButton");
-        _wishlistButton = _uIDocument.rootVisualElement.Q<Button>("WishlistButton");
-        _demoEndRestartButton = _uIDocument.rootVisualElement.Q<Button>("DemoEndRestartButton");
-        _demoEndMainMenuButton = _uIDocument.rootVisualElement.Q<Button>("DemoEndMainMenuButton");
-        _demoEndExitGameButton = _uIDocument.rootVisualElement.Q<Button>("DemoEndExitGameButton");
-
     }
 
     private void OnEnable()
@@ -97,31 +79,33 @@ public class UIController : MonoBehaviour
 
         HandleGameState.OnGameStateChanged += HandleGameState_OnGameStateChanged;
 
-        MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartButtonPressed;
-        MainMenuUI.OnLevelSelectButtonPressed += MainMenuUI_OnLevelSelectButtonPressed;
+        MainMenuUI.OnStartGameButtonPressed += TransitionToHUDPanel;
+        MainMenuUI.OnLevelSelectButtonPressed += TransitionToLevelSelectPanel;
+        MainMenuUI.OnSettingsButtonPressed += MainMenuUI_OnSettingsButtonPressed;
 
         LevelSelectUI.OnLevelSelected += LevelSelectUI_OnLevelSelected;
+        LevelSelectUI.OnBackButtonPressed += LevelSelectUI_OnBackButtonPressed;
+
+        SettingsMenuUI.OnBackButtonPressed += TransitionToMainMenu;
 
         BoonChoiceUI.OnCardSelected += BoonChoiceUI_OnCardSelected;
         BoonChoiceUI.OnSkipChoice += BoonChoiceUI_OnSkipChoice;
 
-        RunEndMenuUI.OnRetryButtonPressed += RunEndMenuUI_OnRetryButtonPressed;
-        RunEndMenuUI.OnMainMenuButtonPressed += RunEndMenuUI_OnMainMenuButtonPressed;
+        RunEndMenuUI.OnRetryButtonPressed += TransitionToHUDPanel;
+        RunEndMenuUI.OnMainMenuButtonPressed += TransitionToMainMenu;
+
+        PauseMenuUI.OnResumeButtonPressed += PauseMenuUI_OnResumeButtonPressed;
+        PauseMenuUI.OnPauseMainMenuButtonPressed += TransitionToMainMenu;
+        PauseMenuUI.OnPauseExitGameButtonPressed += ExitGame;
+
+        DemoEndMenuUI.OnDemoEndRestartButtonPressed += TransitionToHUDPanel;
+        DemoEndMenuUI.OnDemoEndMainMenuButtonPressed += TransitionToMainMenu;
+        DemoEndMenuUI.OnDemoEndExitGameButtonPressed += ExitGame;
 
         _toggleAirJumpButton.clicked += ToggleAirJumpButton_Clicked;
         _addAirJumpButton.clicked += AddAirJumpButton_Clicked;
         _resetButton.clicked += ResetButton_clicked;
         _zone2Button.clicked += Zone2Button_clicked;
-
-        _resumeButton.clicked += ResumeButton_Clicked;
-        _PauseMainMenuButton.clicked += RunEndMenuUI_OnMainMenuButtonPressed;
-        _pauseExitGameButton.clicked += ExitGameButton_Clicked;
-
-        _feedbackButton.clicked += GoToFeedbackURL;
-        _wishlistButton.clicked += GoToWishlistURL;
-        _demoEndRestartButton.clicked += RunEndMenuUI_OnRetryButtonPressed;
-        _demoEndMainMenuButton.clicked += RunEndMenuUI_OnMainMenuButtonPressed;
-        _demoEndExitGameButton.clicked += ExitGameButton_Clicked;
 
         LevelEnd.OnPlayerEnterLevelEnd += LevelEnd_OnPlayerEnterLevelEnd;
         HandleDeath.OnBossDeath += HandleDeath_OnBossDeath;
@@ -135,33 +119,33 @@ public class UIController : MonoBehaviour
 
         HandleGameState.OnGameStateChanged -= HandleGameState_OnGameStateChanged;
 
-        MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartButtonPressed;
-        MainMenuUI.OnLevelSelectButtonPressed -= MainMenuUI_OnLevelSelectButtonPressed;
+        MainMenuUI.OnStartGameButtonPressed -= TransitionToHUDPanel;
+        MainMenuUI.OnLevelSelectButtonPressed -= TransitionToLevelSelectPanel;
+        MainMenuUI.OnSettingsButtonPressed -= MainMenuUI_OnSettingsButtonPressed;
 
         LevelSelectUI.OnLevelSelected -= LevelSelectUI_OnLevelSelected;
+        LevelSelectUI.OnBackButtonPressed -= LevelSelectUI_OnBackButtonPressed;
+
+        SettingsMenuUI.OnBackButtonPressed -= TransitionToMainMenu;
 
         BoonChoiceUI.OnCardSelected -= BoonChoiceUI_OnCardSelected;
         BoonChoiceUI.OnSkipChoice -= BoonChoiceUI_OnSkipChoice;
 
-        RunEndMenuUI.OnRetryButtonPressed -= RunEndMenuUI_OnRetryButtonPressed;
-        RunEndMenuUI.OnMainMenuButtonPressed -= RunEndMenuUI_OnMainMenuButtonPressed;
+        RunEndMenuUI.OnRetryButtonPressed -= TransitionToHUDPanel;
+        RunEndMenuUI.OnMainMenuButtonPressed -= TransitionToMainMenu;
+
+        PauseMenuUI.OnResumeButtonPressed -= PauseMenuUI_OnResumeButtonPressed;
+        PauseMenuUI.OnPauseMainMenuButtonPressed -= TransitionToMainMenu;
+        PauseMenuUI.OnPauseExitGameButtonPressed -= ExitGame;
+
+        DemoEndMenuUI.OnDemoEndRestartButtonPressed -= TransitionToHUDPanel;
+        DemoEndMenuUI.OnDemoEndMainMenuButtonPressed -= TransitionToMainMenu;
+        DemoEndMenuUI.OnDemoEndExitGameButtonPressed -= ExitGame;
 
         _toggleAirJumpButton.clicked -= ToggleAirJumpButton_Clicked;
         _addAirJumpButton.clicked -= AddAirJumpButton_Clicked;
         _resetButton.clicked -= ResetButton_clicked;
         _zone2Button.clicked -= Zone2Button_clicked;
-
-        _resumeButton.clicked -= ResumeButton_Clicked;
-        _PauseMainMenuButton.clicked -= RunEndMenuUI_OnMainMenuButtonPressed;
-        _pauseExitGameButton.clicked -= ExitGameButton_Clicked;
-
-        _feedbackButton.clicked -= GoToFeedbackURL;
-        _wishlistButton.clicked -= GoToWishlistURL;
-        _demoEndRestartButton.clicked -= RunEndMenuUI_OnRetryButtonPressed;
-        _demoEndMainMenuButton.clicked -= RunEndMenuUI_OnMainMenuButtonPressed;
-        _demoEndExitGameButton.clicked -= ExitGameButton_Clicked;
-
-        _resumeButton.clicked -= ResumeButton_Clicked;
 
         LevelEnd.OnPlayerEnterLevelEnd -= LevelEnd_OnPlayerEnterLevelEnd;
         HandleDeath.OnBossDeath -= HandleDeath_OnBossDeath;
@@ -238,7 +222,6 @@ public class UIController : MonoBehaviour
                 InputActions.FindActionMap("UI").Disable();
                 break;
             case HandleGameState.GameState.GameRestart:
-                //StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
                 _canPause = false;
                 break;
             case HandleGameState.GameState.GameFinished:
@@ -253,12 +236,7 @@ public class UIController : MonoBehaviour
         }
     }
 
-    private void MainMenuUI_OnStartButtonPressed()
-    {
-        StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
-    }
-
-    private void MainMenuUI_OnLevelSelectButtonPressed()
+    private void TransitionToLevelSelectPanel()
     {
         StartCoroutine(Transition(_levelSelectPanel, TransitionLength, TransitionHoldLength));
     }
@@ -269,12 +247,16 @@ public class UIController : MonoBehaviour
         StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
     }
 
-    private void BackButton_Clicked()
+    private void LevelSelectUI_OnBackButtonPressed()
     {
         StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
         Debug.Log("Back button clicked");
     }
 
+    private void MainMenuUI_OnSettingsButtonPressed()
+    {
+        StartCoroutine(Transition(_settingsPanel, TransitionLength, TransitionHoldLength));
+    }
 
     private void ToggleAirJumpButton_Clicked()
     {
@@ -313,34 +295,25 @@ public class UIController : MonoBehaviour
         StartCoroutine(Transition(OnNextLevelRequested, _HUDPanel, TransitionLength, TransitionHoldLength));
     }
 
-    private void RunEndMenuUI_OnRetryButtonPressed()
+    private void TransitionToHUDPanel()
     {
         StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
         Debug.Log("Transitioning to HUD panel.");
     }
 
-    private void RunEndMenuUI_OnMainMenuButtonPressed()
+    private void TransitionToMainMenu()
     {
         StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
         Debug.Log("Transitioning to main menu panel.");
     }
 
-    private void ResumeButton_Clicked()
+    private void PauseMenuUI_OnResumeButtonPressed()
     {
         // hide pause menu, show HUD, invoke event to unpause game
         ShowUIPanel(_HUDPanel);
         OnPauseMenuActive?.Invoke(false);
         _isPauseMenuActive = false;
     }
-
-    private void ExitGameButton_Clicked()
-    {
-        //OnExitButtonPressed?.Invoke();
-        Debug.Log("Exit Game button clicked, event invoked.");
-        // exit game in build, stop play mode in editor
-        ExitGame();
-    }
-
 
     private void LevelEnd_OnPlayerEnterLevelEnd()
     {
@@ -361,6 +334,7 @@ public class UIController : MonoBehaviour
     private void PlayerExperienceManager_OnExpTallied()
     {
         InputActions.FindActionMap("UI").Enable();
+        SetButtonFocus("RetryButton");
     }
 
     private IEnumerator Transition(VisualElement toElement, float transitionLength, float holdLength)
@@ -485,13 +459,4 @@ public class UIController : MonoBehaviour
 #endif
     }
 
-    private void GoToFeedbackURL()
-    {
-        Application.OpenURL("https://docs.google.com/forms/d/e/1FAIpQLSdK5uCWNN2ZB1BtHCpa-almDtcnXEiznWxrKDvu8oomTZYBug/viewform?usp=publish-editor");
-    }
-
-    private void GoToWishlistURL()
-    {
-        Application.OpenURL("https://store.steampowered.com/app/4988120/CUBEMAN_IS_REAL/");
-    }
 }

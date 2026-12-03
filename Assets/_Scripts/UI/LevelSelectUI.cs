@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 public class LevelSelectUI : MonoBehaviour
 {
     public static event Action<string> OnLevelSelected;
+    public static event Action OnBackButtonPressed;
 
     [Header("References")]
     //public InputActionAsset InputActions;
@@ -83,6 +84,7 @@ public class LevelSelectUI : MonoBehaviour
 
     private void BackButton_Clicked()
     {
+        OnBackButtonPressed?.Invoke();
         Debug.Log("Back button clicked");
     }
 

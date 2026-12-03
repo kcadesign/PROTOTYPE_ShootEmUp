@@ -7,6 +7,7 @@ public class MainMenuUI : MonoBehaviour
 {
     public static event Action OnStartGameButtonPressed;
     public static event Action OnLevelSelectButtonPressed;
+    public static event Action OnSettingsButtonPressed;
     public static event Action OnExitButtonPressed;
 
     [Header("References")]
@@ -37,7 +38,7 @@ public class MainMenuUI : MonoBehaviour
         _mainMenuWishlistButton.clicked += GoToWishlistURL;
         _startGameButton.clicked += StartGameButton_Clicked;
         _levelSelectButton.clicked += LevelSelectButton_Clicked;
-
+        _mainMenuSettingsButton.clicked += SettingsButton_Clicked;
         _exitGameButton.clicked += ExitGameButton_Clicked;
     }
 
@@ -47,6 +48,7 @@ public class MainMenuUI : MonoBehaviour
         _mainMenuWishlistButton.clicked -= GoToWishlistURL;
         _startGameButton.clicked -= StartGameButton_Clicked;
         _levelSelectButton.clicked -= LevelSelectButton_Clicked;
+        _mainMenuSettingsButton.clicked -= SettingsButton_Clicked;
         _exitGameButton.clicked -= ExitGameButton_Clicked;
     }
 
@@ -70,6 +72,12 @@ public class MainMenuUI : MonoBehaviour
     {
         OnLevelSelectButtonPressed?.Invoke();
         Debug.Log("Level Select button clicked");
+    }
+
+    private void SettingsButton_Clicked()
+    {
+        OnSettingsButtonPressed?.Invoke();
+        Debug.Log("Settings button clicked");
     }
 
     private void ExitGameButton_Clicked()
