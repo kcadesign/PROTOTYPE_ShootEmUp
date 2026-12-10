@@ -6,6 +6,9 @@ using System;
 public class SettingsMenuUI : MonoBehaviour
 {
     public static event Action OnBackButtonPressed;
+public static event Action<float> OnMasterVolumeChanged;
+public static event Action<float> OnSFXVolumeChanged;
+public static event Action<float> OnBGMVolumeChanged;
 
     [Header("References")]
     public InputActionAsset InputActions;
@@ -20,12 +23,15 @@ public class SettingsMenuUI : MonoBehaviour
     private Button _firstGameplayButton;
     private Button _graphicsButton;
     private Button _firstGraphicsButton;
+
     private Button _soundButton;
-    private Slider _firstSoundButton;
+    private Slider _mainSoundSlider;
+    private Slider _sfxSlider;
+    private Slider _bgmSlider;
     private Button _languageButton;
     private Button _firstLanguageButton;
     private Button _accessibilityButton;
-    private Button _firstAccessibilityButton;
+    private Toggle _firstAccessibilityToggle;
     private Button _backButton;
 
     // UI Panels
@@ -41,6 +47,7 @@ public class SettingsMenuUI : MonoBehaviour
     {
         _cancel = InputActions.FindAction("Cancel");
 
+        // Get button references
         _controlsButton = _uIDocument.rootVisualElement.Q<Button>("ControlsSettingButton");
         _firstControlsButton = _uIDocument.rootVisualElement.Q<Button>("SetJumpButton");
 
@@ -51,17 +58,19 @@ public class SettingsMenuUI : MonoBehaviour
         _firstGraphicsButton = _uIDocument.rootVisualElement.Q<Button>("60fpsButton");
 
         _soundButton = _uIDocument.rootVisualElement.Q<Button>("SoundSettingButton");
-        _firstSoundButton = _uIDocument.rootVisualElement.Q<Slider>("MainSoundSlider");
+        _mainSoundSlider = _uIDocument.rootVisualElement.Q<Slider>("MainSoundSlider");
+        _sfxSlider = _uIDocument.rootVisualElement.Q<Slider>("SFXSlider");
+        _bgmSlider = _uIDocument.rootVisualElement.Q<Slider>("BGMSlider");
 
         _languageButton = _uIDocument.rootVisualElement.Q<Button>("LanguageSettingButton");
         _firstLanguageButton = _uIDocument.rootVisualElement.Q<Button>("EnglishButton");
 
         _accessibilityButton = _uIDocument.rootVisualElement.Q<Button>("AccessibilitySettingButton");
-        _firstAccessibilityButton = _uIDocument.rootVisualElement.Q<Button>("HighContrastButton");
+        _firstAccessibilityToggle = _uIDocument.rootVisualElement.Q<Toggle>("HighContrastToggle");
 
         _backButton = _uIDocument.rootVisualElement.Q<Button>("BackSettingButton");
 
-
+        // Get panel references
         _contentContainer = _uIDocument.rootVisualElement.Q<VisualElement>("ContentContainer");
         _controlsPanel = _uIDocument.rootVisualElement.Q<VisualElement>("ControlsSettingsContent");
         _gameplayPanel = _uIDocument.rootVisualElement.Q<VisualElement>("GameplaySettingsContent");
@@ -80,6 +89,10 @@ public class SettingsMenuUI : MonoBehaviour
         _languageButton.clicked += LanguageButton_Clicked;
         _accessibilityButton.clicked += AccessibilityButton_Clicked;
         _backButton.clicked += BackButton_Clicked;
+
+        _mainSoundSlider.RegisterValueChangedCallback(evt => OnMasterVolumeChanged?.Invoke(evt.newValue));
+        _sfxSlider.RegisterValueChangedCallback(evt => OnSFXVolumeChanged?.Invoke(evt.newValue));
+        _bgmSlider.RegisterValueChangedCallback(evt => OnBGMVolumeChanged?.Invoke(evt.newValue));
     }
 
     private void OnDisable()
@@ -91,6 +104,10 @@ public class SettingsMenuUI : MonoBehaviour
         _languageButton.clicked -= LanguageButton_Clicked;
         _accessibilityButton.clicked -= AccessibilityButton_Clicked;
         _backButton.clicked -= BackButton_Clicked;
+
+        _mainSoundSlider.UnregisterValueChangedCallback(evt => OnMasterVolumeChanged?.Invoke(evt.newValue));
+        _sfxSlider.UnregisterValueChangedCallback(evt => OnSFXVolumeChanged?.Invoke(evt.newValue));
+        _bgmSlider.UnregisterValueChangedCallback(evt => OnBGMVolumeChanged?.Invoke(evt.newValue));
     }
 
     private void Start()
@@ -153,7 +170,7 @@ public class SettingsMenuUI : MonoBehaviour
     private void SoundButton_Clicked()
     {
         ShowUIPanel(_soundPanel);
-        _firstSoundButton.Focus();
+        _mainSoundSlider.Focus();
     }
 
     private void LanguageButton_Clicked()
@@ -165,7 +182,7 @@ public class SettingsMenuUI : MonoBehaviour
     private void AccessibilityButton_Clicked()
     {
         ShowUIPanel(_accessibilityPanel);
-        _firstAccessibilityButton.Focus();
+        _firstAccessibilityToggle.Focus();
     }
 
     private void BackButton_Clicked()
@@ -174,7 +191,6 @@ public class SettingsMenuUI : MonoBehaviour
         Debug.Log("Back button clicked");
     }
 
-
     // Helper functions
     private void ShowUIPanel(VisualElement panelToShow)
     {
@@ -182,14 +198,12 @@ public class SettingsMenuUI : MonoBehaviour
         {
             child.style.display = DisplayStyle.None;
         }
-        // set the panelToShow to display flex
         panelToShow.style.display = DisplayStyle.Flex;
         Debug.Log($"{panelToShow.name} panel set to display flex");
     }
 
     private void HideUIPanel(VisualElement panelToHide)
     {
-        // set the panelToHide to display none
         panelToHide.style.display = DisplayStyle.None;
     }
 
@@ -199,6 +213,5 @@ public class SettingsMenuUI : MonoBehaviour
         {
             child.style.display = DisplayStyle.None;
         }
-
     }
 }

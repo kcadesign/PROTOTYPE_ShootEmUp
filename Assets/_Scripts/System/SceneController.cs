@@ -1,12 +1,16 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using System.Collections.Generic;
-using System.Collections;
 
 public class SceneController : MonoBehaviour
-{
+{    
+    public InputActionAsset InputActions;
+    private InputAction _submit;
+
     //public static event Action OnGameStarted;
     public static event Action OnLevelLoaded;
     public static event Action OnNoMoreLevels;
@@ -23,14 +27,19 @@ public class SceneController : MonoBehaviour
 
     private string _firstLevel = "Level_World1-1";
 
+
     private void Awake()
     {
+        _submit = InputActions.FindAction("Submit");
+
         _scenesToLoad.Clear();
         _nextSceneToLoad = 0;
     }
 
     private void OnEnable()
     {
+        InputActions.FindActionMap("UI").Enable();
+
         //TutorialInput.OnSubmitPressedEvent += TutorialInput_OnSubmitPressedEvent;
         //HandleGameState.OnSceneReloadRequested += HandleGameState_OnSceneReloadRequested;
 
@@ -47,6 +56,8 @@ public class SceneController : MonoBehaviour
 
     private void OnDisable()
     {
+        InputActions.FindActionMap("UI").Disable();
+
         //TutorialInput.OnSubmitPressedEvent -= TutorialInput_OnSubmitPressedEvent;
         //HandleGameState.OnSceneReloadRequested -= HandleGameState_OnSceneReloadRequested;
 
@@ -59,15 +70,31 @@ public class SceneController : MonoBehaviour
 
         LevelEnd.OnPlayerEnterLevelEnd -= LevelEnd_OnPlayerEnterLevelEnd;
         HandleDeath.OnBossDeath -= HandleDeath_OnBossDeath;
-
     }
 
     private void Start()
     {
+        SceneManager.LoadSceneAsync("Cameras", LoadSceneMode.Additive);
+        SceneManager.LoadSceneAsync("Sound", LoadSceneMode.Additive);
+        SceneManager.LoadSceneAsync("TitleScene", LoadSceneMode.Additive);
+    }
+
+    void Update()
+    {
+        if (_submit != null && _submit.WasPressedThisFrame())
+        {
+            SceneManager.UnloadSceneAsync("TitleScene");
+            InitialLoad();
+        }
+    }
+
+    private void InitialLoad()
+    {
         SceneManager.LoadSceneAsync("Loading", LoadSceneMode.Additive);
 
         _scenesToLoad.Add(SceneManager.LoadSceneAsync("Systems", LoadSceneMode.Additive));
-        _scenesToLoad.Add(SceneManager.LoadSceneAsync("Cameras", LoadSceneMode.Additive));
+        //_scenesToLoad.Add(SceneManager.LoadSceneAsync("Cameras", LoadSceneMode.Additive));
+        //_scenesToLoad.Add(SceneManager.LoadSceneAsync("Sound", LoadSceneMode.Additive));
         foreach (AsyncOperation operation in _scenesToLoad)
         {
             operation.allowSceneActivation = false;
@@ -75,6 +102,7 @@ public class SceneController : MonoBehaviour
 
         StartCoroutine(LoadingCountdown());
     }
+
 
     private IEnumerator LoadingCountdown()
     {

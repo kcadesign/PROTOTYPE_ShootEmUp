@@ -14,7 +14,7 @@ public class SineRotate : MonoBehaviour
 
     private void Awake()
     {
-        _angle = transform.position;
+        _angle = transform.rotation.eulerAngles;
     }
 
     private void FixedUpdate()
