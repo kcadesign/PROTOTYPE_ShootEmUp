@@ -40,10 +40,14 @@ public class BGMManager : MonoBehaviour
                 break;
             case HandleGameState.GameState.Transition:
                 break;
+            case HandleGameState.GameState.CutSceneStart:
+                StartCoroutine(CrossFadeBGM(BGMCollection.FindSoundByName("World1BGM").AudioClips[0], FadeOutDuration));
+                break;
+            case HandleGameState.GameState.CutSceneEnd:
+                break;
             case HandleGameState.GameState.Gameplay:
                 break;
             case HandleGameState.GameState.LevelStart:
-                StartCoroutine(CrossFadeBGM(BGMCollection.FindSoundByName("World1BGM").AudioClips[0], FadeOutDuration));
                 break;
             case HandleGameState.GameState.GamePaused:
                 break;
@@ -88,8 +92,8 @@ public class BGMManager : MonoBehaviour
 
     private IEnumerator FadeInBGM(float fadeDuration)
     {
-        float startVolume = 0.0f;
-        _bGMAudioSource.volume = startVolume;
+        Debug.Log("BGM fade in STARTED");
+        _bGMAudioSource.volume = 0f;
         _bGMAudioSource.Play();
         while (_bGMAudioSource.volume < 1.0f)
         {
@@ -97,18 +101,21 @@ public class BGMManager : MonoBehaviour
             yield return null;
         }
         _bGMAudioSource.volume = 1.0f;
+        Debug.Log("BGM fade in FINISHED");
     }
 
     private IEnumerator FadeOutBGM(float fadeDuration)
     {
-        float startVolume = _bGMAudioSource.volume;
+        Debug.Log("BGM fade out STARTED");
+        _bGMAudioSource.volume = 1f;
         while (_bGMAudioSource.volume > 0.0f)
         {
             _bGMAudioSource.volume -= Time.unscaledDeltaTime / fadeDuration;
             yield return null;
         }
         _bGMAudioSource.Stop();
-        _bGMAudioSource.volume = startVolume; // Reset volume for next time
+        _bGMAudioSource.volume = 1f;
+        Debug.Log("BGM fade out FINISHED");
     }
 
 

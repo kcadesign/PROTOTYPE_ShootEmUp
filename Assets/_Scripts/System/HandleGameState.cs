@@ -83,7 +83,7 @@ public class HandleGameState : MonoBehaviour
 
     private void SceneController_OnLevelLoaded()
     {
-        UpdateGameState(GameState.CutSceneStart);
+        //UpdateGameState(GameState.CutSceneStart);
     }
 
     private void SignalBossLevel_OnEnterBossLevel()

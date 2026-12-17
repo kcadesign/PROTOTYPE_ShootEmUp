@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using static HandleGameState;
 
 public class SceneController : MonoBehaviour
 {    
@@ -43,7 +44,9 @@ public class SceneController : MonoBehaviour
         //TutorialInput.OnSubmitPressedEvent += TutorialInput_OnSubmitPressedEvent;
         //HandleGameState.OnSceneReloadRequested += HandleGameState_OnSceneReloadRequested;
 
-        MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartGameButtonPressed;
+        HandleGameState.OnGameStateChanged += HandleGameState_OnGameStateChanged;
+
+        //MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartGameButtonPressed;
         LevelSelectUI.OnLevelSelected += LevelSelectUI_OnLevelSelected;
         RunEndMenuUI.OnRetryButtonPressed += UIController_OnRetryButtonPressed;
         RunEndMenuUI.OnMainMenuButtonPressed += RunEndMenuUI_OnMainMenuButtonPressed;
@@ -58,10 +61,12 @@ public class SceneController : MonoBehaviour
     {
         InputActions.FindActionMap("UI").Disable();
 
+        HandleGameState.OnGameStateChanged -= HandleGameState_OnGameStateChanged;
+
         //TutorialInput.OnSubmitPressedEvent -= TutorialInput_OnSubmitPressedEvent;
         //HandleGameState.OnSceneReloadRequested -= HandleGameState_OnSceneReloadRequested;
 
-        MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartGameButtonPressed;
+        //MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartGameButtonPressed;
         LevelSelectUI.OnLevelSelected -= LevelSelectUI_OnLevelSelected;
         RunEndMenuUI.OnRetryButtonPressed -= UIController_OnRetryButtonPressed;
         RunEndMenuUI.OnMainMenuButtonPressed -= RunEndMenuUI_OnMainMenuButtonPressed;
@@ -126,7 +131,47 @@ public class SceneController : MonoBehaviour
         }
     }
 
-    private async void MainMenuUI_OnStartGameButtonPressed()
+    private void HandleGameState_OnGameStateChanged(HandleGameState.GameState newState)
+    {
+        switch (newState)
+        {
+            case HandleGameState.GameState.PreGameMenu:
+                break;
+            case HandleGameState.GameState.Transition:
+                break;
+            case HandleGameState.GameState.CutSceneStart:
+                LoadFirstLevelAsyncAdditive();
+                break;
+            case HandleGameState.GameState.CutSceneEnd:
+                break;
+            case HandleGameState.GameState.LevelStart:
+                break;
+            case HandleGameState.GameState.Gameplay:
+                break;
+            case HandleGameState.GameState.GamePaused:
+                break;
+            case HandleGameState.GameState.Shop:
+                break;
+            case HandleGameState.GameState.LevelEnd:
+                break;
+            case HandleGameState.GameState.ChoosePowerup:
+                break;
+            case HandleGameState.GameState.BossFight:
+                break;
+            case HandleGameState.GameState.RunEnd:
+                break;
+            case HandleGameState.GameState.XPTally:
+                break;
+            case HandleGameState.GameState.GameRestart:
+                break;
+            case HandleGameState.GameState.GameFinished:
+                break;
+            case HandleGameState.GameState.Credits:
+                break;
+        }
+    }
+
+    private async void LoadFirstLevelAsyncAdditive()
     {
         try
         {
