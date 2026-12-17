@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a032844951da809418fd74d20ff7b3dd, type: 3}
   m_Name: MixerLevelsData
   m_EditorClassIdentifier: Assembly-CSharp::MixerLevels
-  _masterVolume: 0.352
+  _masterVolume: 1
   _sfxVolume: 1
   _bgmVolume: 1

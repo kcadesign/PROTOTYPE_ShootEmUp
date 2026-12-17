@@ -52,6 +52,7 @@ MonoBehaviour:
   - {fileID: 4571083112082124373, guid: 48be210ed2702ae40b8a7a08857a7150, type: 3}
   - {fileID: 4571083112082124373, guid: eb66017e046a31e4b84a28d59c9d8295, type: 3}
   - {fileID: 4571083112082124373, guid: 4888e7737e5e6574f949e297a967ba17, type: 3}
+  - {fileID: 3923345113344912556, guid: 740a90f1b9b71cc4094f7f8e07aca8e7, type: 3}
   EndBlocks:
   - {fileID: 2347626936286561434, guid: 33236e5ddf218e64f99a4936c82434b7, type: 3}
   YPositionIncrement: 40

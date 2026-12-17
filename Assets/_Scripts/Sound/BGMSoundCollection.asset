@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6d6ce2cf4abb824996ca681dfddf372, type: 3}
+  m_Name: BGMSoundCollection
+  m_EditorClassIdentifier: Assembly-CSharp::SoundCollection
+  Sounds:
+  - Name: TitleBGM
+    AudioClips:
+    - {fileID: 8300000, guid: 2967cc530ab08284b9e9169c72530512, type: 3}
+    AudioMixerGroup: {fileID: -4156684619440824686, guid: 077009feccdd7be4a9b533e0eb9cef39, type: 2}
+    Volume: 1
+    RandomizePitch: 0
+    Pitch: 3
+    SpatialBlend: 0
+    Loop: 1
+  - Name: World1BGM
+    AudioClips:
+    - {fileID: 8300000, guid: 328911e9029d0494faff14fee79fccba, type: 3}
+    AudioMixerGroup: {fileID: -4156684619440824686, guid: 077009feccdd7be4a9b533e0eb9cef39, type: 2}
+    Volume: 1
+    RandomizePitch: 0
+    Pitch: 3
+    SpatialBlend: 0
+    Loop: 1

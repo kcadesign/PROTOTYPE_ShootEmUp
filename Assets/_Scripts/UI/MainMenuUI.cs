@@ -9,7 +9,7 @@ public class MainMenuUI : MonoBehaviour
     public static event Action OnLevelSelectButtonPressed;
     public static event Action OnSettingsButtonPressed;
     public static event Action OnExitButtonPressed;
-    public static event Action OnButtonSelected;
+    //public static event Action OnButtonSelected;
 
     [Header("References")]
     //public InputActionAsset InputActions;
@@ -23,7 +23,7 @@ public class MainMenuUI : MonoBehaviour
     private Button _mainMenuSettingsButton;
     private Button _exitGameButton;
 
-    private Button[] _mainMenuButtons;
+    //private Button[] _mainMenuButtons;
 
     private void Awake()
     {
@@ -34,21 +34,21 @@ public class MainMenuUI : MonoBehaviour
         _mainMenuSettingsButton = _uIDocument.rootVisualElement.Q<Button>("MainMenuSettingsButton");
         _exitGameButton = _uIDocument.rootVisualElement.Q<Button>("ExitButton");
 
-        _mainMenuButtons = new Button[]
-        {
-            _mainMenuFeedbackButton,
-            _mainMenuWishlistButton,
-            _startGameButton,
-            _levelSelectButton,
-            _mainMenuSettingsButton,
-            _exitGameButton
-        };
+        //_mainMenuButtons = new Button[]
+        //{
+        //    _mainMenuFeedbackButton,
+        //    _mainMenuWishlistButton,
+        //    _startGameButton,
+        //    _levelSelectButton,
+        //    _mainMenuSettingsButton,
+        //    _exitGameButton
+        //};
 
-        foreach (Button button in _mainMenuButtons)
-        {
-            button.RegisterCallback<FocusInEvent>(evt => OnButtonSelected?.Invoke());
-            Debug.Log($"Registered focus event for button: {button.name}");
-        }
+        //foreach (Button button in _mainMenuButtons)
+        //{
+        //    //button.RegisterCallback<FocusInEvent>(evt => OnButtonSelected?.Invoke());
+        //    //Debug.Log($"Registered focus event for button: {button.name}");
+        //}
     }
 
     private void OnEnable()

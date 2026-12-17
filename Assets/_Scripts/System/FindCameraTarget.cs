@@ -16,35 +16,66 @@ public class FindCameraTarget : MonoBehaviour
 
     private void OnEnable()
     {
-        SceneController.OnLevelLoaded += SceneController_OnLevelLoaded;
+        //SceneController.OnLevelLoaded += SceneController_OnLevelLoaded;
+        HandleGameState.OnGameStateChanged += HandleGameState_OnGameStateChanged;
     }
 
     private void OnDisable()
     {
-        SceneController.OnLevelLoaded -= SceneController_OnLevelLoaded;
+        //SceneController.OnLevelLoaded -= SceneController_OnLevelLoaded;
+        HandleGameState.OnGameStateChanged -= HandleGameState_OnGameStateChanged;
     }
 
-    private void SceneController_OnLevelLoaded()
+
+
+    //private void SceneController_OnLevelLoaded()
+    //{
+    //    if (_targetObject == null)
+    //    {
+    //        Debug.Log("Target object not set. Attempting to find player by tag.");
+    //        _targetObject = GameObject.FindGameObjectWithTag("Player");
+    //        if (_targetObject != null)
+    //        {
+    //            Debug.Log("Player found. Setting camera target.");
+    //            SetCameraTarget(_targetObject);
+    //        }
+    //        else
+    //        {
+    //            Debug.LogWarning("Player not found. Camera target will not be set.");
+    //        }
+    //        return;
+    //    }
+    //    else
+    //    {
+    //        Debug.Log("Target object already set. Updating camera target.");
+    //        SetCameraTarget(_targetObject);
+    //    }
+    //}
+
+    private void HandleGameState_OnGameStateChanged(HandleGameState.GameState state)
     {
-        if (_targetObject == null)
+        if (state == HandleGameState.GameState.Gameplay)
         {
-            Debug.Log("Target object not set. Attempting to find player by tag.");
-            _targetObject = GameObject.FindGameObjectWithTag("Player");
-            if (_targetObject != null)
+            if (_targetObject == null)
             {
-                Debug.Log("Player found. Setting camera target.");
-                SetCameraTarget(_targetObject);
+                Debug.Log("Target object not set. Attempting to find player by tag.");
+                _targetObject = GameObject.FindGameObjectWithTag("Player");
+                if (_targetObject != null)
+                {
+                    Debug.Log("Player found. Setting camera target.");
+                    SetCameraTarget(_targetObject);
+                }
+                else
+                {
+                    Debug.LogWarning("Player not found. Camera target will not be set.");
+                }
+                return;
             }
             else
             {
-                Debug.LogWarning("Player not found. Camera target will not be set.");
+                Debug.Log("Target object already set. Updating camera target.");
+                SetCameraTarget(_targetObject);
             }
-            return;
-        }
-        else
-        {
-            Debug.Log("Target object already set. Updating camera target.");
-            SetCameraTarget(_targetObject);
         }
     }
 

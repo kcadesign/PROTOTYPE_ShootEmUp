@@ -17,6 +17,9 @@ public class UIController : MonoBehaviour
 
     public static event Action<bool> OnPauseMenuActive;
 
+    public static event Action OnButtonSelected;
+    public static event Action OnButtonClicked;
+
     [Header("References")]
     public InputActionAsset InputActions;
     public PlayerStats PlayerStatsData;
@@ -71,6 +74,20 @@ public class UIController : MonoBehaviour
         _addAirJumpButton = _uIDocument.rootVisualElement.Q<Button>("AddAirJump");
         _resetButton = _uIDocument.rootVisualElement.Q<Button>("ResetButton");
         _zone2Button = _uIDocument.rootVisualElement.Q<Button>("Zone2Button");
+
+        SetAllButtonCallbacks();
+    }
+
+    private void SetAllButtonCallbacks()
+    {
+        foreach (Button button in _uIDocument.rootVisualElement.Query<Button>().ToList())
+        {
+            //Debug.Log($"Button found: {button.name}");
+            button.RegisterCallback<FocusInEvent>(evt => OnButtonSelected?.Invoke());
+            button.RegisterCallback<PointerEnterEvent>(evt => OnButtonSelected?.Invoke());
+
+            button.clicked += () => OnButtonClicked?.Invoke();
+        }
     }
 
     private void OnEnable()
@@ -79,7 +96,7 @@ public class UIController : MonoBehaviour
 
         HandleGameState.OnGameStateChanged += HandleGameState_OnGameStateChanged;
 
-        MainMenuUI.OnStartGameButtonPressed += TransitionToHUDPanel;
+        MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartGameButtonPressed;
         MainMenuUI.OnLevelSelectButtonPressed += TransitionToLevelSelectPanel;
         MainMenuUI.OnSettingsButtonPressed += MainMenuUI_OnSettingsButtonPressed;
 
@@ -111,6 +128,8 @@ public class UIController : MonoBehaviour
         HandleDeath.OnBossDeath += HandleDeath_OnBossDeath;
         SceneController.OnNoMoreLevels += SceneController_OnNoMoreLevels;
         PlayerExperienceManager.OnExpTallied += PlayerExperienceManager_OnExpTallied;
+
+        PlayVideo.OnVideoFinished += PlayVideo_OnVideoFinished;
     }
 
     private void OnDisable()
@@ -119,7 +138,7 @@ public class UIController : MonoBehaviour
 
         HandleGameState.OnGameStateChanged -= HandleGameState_OnGameStateChanged;
 
-        MainMenuUI.OnStartGameButtonPressed -= TransitionToHUDPanel;
+        MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartGameButtonPressed;
         MainMenuUI.OnLevelSelectButtonPressed -= TransitionToLevelSelectPanel;
         MainMenuUI.OnSettingsButtonPressed -= MainMenuUI_OnSettingsButtonPressed;
 
@@ -151,6 +170,8 @@ public class UIController : MonoBehaviour
         HandleDeath.OnBossDeath -= HandleDeath_OnBossDeath;
         SceneController.OnNoMoreLevels -= SceneController_OnNoMoreLevels;
         PlayerExperienceManager.OnExpTallied -= PlayerExperienceManager_OnExpTallied;
+
+        PlayVideo.OnVideoFinished -= PlayVideo_OnVideoFinished;
     }
 
     private void Start()
@@ -188,6 +209,12 @@ public class UIController : MonoBehaviour
                 _canPause = false;
                 break;
             case HandleGameState.GameState.Transition:
+                _canPause = false;
+                break;
+            case HandleGameState.GameState.CutSceneStart:
+                _canPause = false;
+                break;
+            case HandleGameState.GameState.CutSceneEnd:
                 _canPause = false;
                 break;
             case HandleGameState.GameState.LevelStart:
@@ -234,6 +261,12 @@ public class UIController : MonoBehaviour
             default:
                 throw new ArgumentOutOfRangeException(nameof(newState), newState, null);
         }
+    }
+
+    private void MainMenuUI_OnStartGameButtonPressed()
+    {
+        StartCoroutine(Transition(TransitionLength, TransitionHoldLength));
+        //HideAllUI();
     }
 
     private void TransitionToLevelSelectPanel()
@@ -336,6 +369,47 @@ public class UIController : MonoBehaviour
         InputActions.FindActionMap("UI").Enable();
         SetButtonFocus("RetryButton");
     }
+
+    private void PlayVideo_OnVideoFinished()
+    {
+        StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
+    }
+
+    private IEnumerator Transition(float transitionLength, float holdLength)
+    {
+        // set the transition panel size to be the same as the screen size
+        _transitionPanel.style.width = Screen.width;
+        _transitionPanel.style.height = Screen.height;
+
+        _transitionPanel.style.translate = _transitionStartPosition;
+
+        _transitionPanel.style.transitionDuration = new StyleList<TimeValue>
+        {
+            value = new List<TimeValue> { TimeValue.Seconds(transitionLength) }
+        };
+
+        _transitionPanel.style.translate = _transitionMidPosition;
+        yield return new WaitForSecondsRealtime(transitionLength);
+
+        // set all children of the root visual element to display none
+        foreach (VisualElement child in _uIDocument.rootVisualElement.Children())
+        {
+            child.style.display = DisplayStyle.None;
+        }
+        // set the transition panel and the toElement to display flex
+        _transitionPanel.style.display = DisplayStyle.Flex;
+
+        yield return new WaitForSecondsRealtime(holdLength);
+        _transitionPanel.style.translate = _transitionEndPosition;
+        yield return new WaitForSecondsRealtime(transitionLength);
+
+        _transitionPanel.style.transitionDuration = new StyleList<TimeValue>
+        {
+            value = new List<TimeValue> { TimeValue.Seconds(0) }
+        };
+        _transitionPanel.style.translate = _transitionStartPosition;
+    }
+
 
     private IEnumerator Transition(VisualElement toElement, float transitionLength, float holdLength)
     {
@@ -448,6 +522,15 @@ public class UIController : MonoBehaviour
         }
         // set the panelToShow to display flex
         panelToShow.style.display = DisplayStyle.Flex;
+    }
+
+    private void HideAllUI()
+    {
+        // set all children of the root visual element to display none
+        foreach (VisualElement child in _uIDocument.rootVisualElement.Children())
+        {
+            child.style.display = DisplayStyle.None;
+        }
     }
 
     private static void ExitGame()

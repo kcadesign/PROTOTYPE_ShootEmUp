@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
+using static HandleGameState;
 
 public class PlayerExperienceManager : MonoBehaviour
 {
@@ -70,6 +71,10 @@ public class PlayerExperienceManager : MonoBehaviour
             case HandleGameState.GameState.PreGameMenu:
                 break;
             case HandleGameState.GameState.Transition:
+                break;
+            case HandleGameState.GameState.CutSceneStart:
+                break;
+            case HandleGameState.GameState.CutSceneEnd:
                 break;
             case HandleGameState.GameState.LevelStart:
                 break;

@@ -40,10 +40,14 @@ public class PlayVideo : MonoBehaviour
                 break;
             case HandleGameState.GameState.Transition:
                 break;
-            case HandleGameState.GameState.LevelStart:
+            case HandleGameState.GameState.CutSceneStart:
                 SelectRandomClip(1);
                 AddClipToPlayer(_videoClip);
                 StartCoroutine(PlayVideoCoroutine());
+                break;
+            case HandleGameState.GameState.CutSceneEnd:
+                break;
+            case HandleGameState.GameState.LevelStart:
                 break;
             case HandleGameState.GameState.Gameplay:
                 break;
@@ -81,9 +85,10 @@ public class PlayVideo : MonoBehaviour
         if (_videoPlayer != null)
         {
             _videoPlayer.Play();
-            yield return new WaitForSecondsRealtime((float)_videoPlayer.length);
-            _videoPlayer.Stop();
+            yield return new WaitForSecondsRealtime((float)_videoPlayer.length - 1f);
             OnVideoFinished?.Invoke();
+            yield return new WaitForSecondsRealtime(1f);
+            _videoPlayer.Stop();
         }
     }
 

@@ -18,15 +18,16 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 170dbd4ee38fb924382466933a5ee93c, type: 3}
     AudioMixerGroup: {fileID: 1277203768628975954, guid: 077009feccdd7be4a9b533e0eb9cef39, type: 2}
     Volume: 1
-    RandomizePitch: 1
-    Pitch: 0
+    RandomizePitch: 0
+    Pitch: 1
     SpatialBlend: 0
     Loop: 0
-  - Name: ButtonPressed
-    AudioClips: []
+  - Name: ButtonClicked
+    AudioClips:
+    - {fileID: 8300000, guid: f016cb2bc53a6c249bb4361f4e3c7a33, type: 3}
     AudioMixerGroup: {fileID: 1277203768628975954, guid: 077009feccdd7be4a9b533e0eb9cef39, type: 2}
-    Volume: 0
+    Volume: 1
     RandomizePitch: 0
-    Pitch: 0
+    Pitch: 1
     SpatialBlend: 0
     Loop: 0

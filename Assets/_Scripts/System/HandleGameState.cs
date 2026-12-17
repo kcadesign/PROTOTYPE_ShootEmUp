@@ -11,6 +11,8 @@ public class HandleGameState : MonoBehaviour
     {
         PreGameMenu,
         Transition,
+        CutSceneStart,
+        CutSceneEnd,
         Gameplay,
         LevelStart,
         GamePaused,
@@ -33,6 +35,7 @@ public class HandleGameState : MonoBehaviour
     private void OnEnable()
     {
         LevelEnd.OnPlayerEnterLevelEnd += LevelEnd_OnPlayerEnterLevelEnd;
+        MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartGameButtonPressed;
         SceneController.OnLevelLoaded += SceneController_OnLevelLoaded;
         SignalBossLevel.OnEnterBossLevel += SignalBossLevel_OnEnterBossLevel;
         HandleDeath.OnBossDeath += HandleDeath_OnBossDeath;
@@ -51,6 +54,7 @@ public class HandleGameState : MonoBehaviour
     private void OnDisable()
     {
         LevelEnd.OnPlayerEnterLevelEnd -= LevelEnd_OnPlayerEnterLevelEnd;
+        MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartGameButtonPressed;
         SceneController.OnLevelLoaded -= SceneController_OnLevelLoaded;
         SignalBossLevel.OnEnterBossLevel -= SignalBossLevel_OnEnterBossLevel;
         HandleDeath.OnBossDeath -= HandleDeath_OnBossDeath;
@@ -72,10 +76,14 @@ public class HandleGameState : MonoBehaviour
         UpdateGameState(GameState.ChoosePowerup);
     }
 
+    private void MainMenuUI_OnStartGameButtonPressed()
+    {
+        UpdateGameState(GameState.CutSceneStart);
+    }
+
     private void SceneController_OnLevelLoaded()
     {
-        UpdateGameState(GameState.LevelStart);
-        //UpdateGameState(GameState.Gameplay);
+        UpdateGameState(GameState.CutSceneStart);
     }
 
     private void SignalBossLevel_OnEnterBossLevel()
@@ -116,7 +124,8 @@ public class HandleGameState : MonoBehaviour
     private void RunEndMenuUI_OnRetryButtonPressed()
     {
         UpdateGameState(GameState.GameRestart);
-        UpdateGameState(GameState.LevelStart);
+        UpdateGameState(GameState.CutSceneStart);
+        //UpdateGameState(GameState.LevelStart);
         //UpdateGameState(GameState.Gameplay);
     }
 
@@ -140,6 +149,8 @@ public class HandleGameState : MonoBehaviour
 
     private void PlayVideo_OnVideoFinished()
     {
+        UpdateGameState(GameState.CutSceneEnd);
+        UpdateGameState(GameState.LevelStart);
         UpdateGameState(GameState.Gameplay);
     }
 
@@ -151,6 +162,10 @@ public class HandleGameState : MonoBehaviour
             case GameState.PreGameMenu:
                 break;
             case GameState.Transition:
+                break;
+            case GameState.CutSceneStart:
+                break;
+            case GameState.CutSceneEnd:
                 break;
             case GameState.LevelStart:
                 break;

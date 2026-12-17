@@ -6,16 +6,23 @@ public class UISoundManager : MonoBehaviour
 
     private void OnEnable()
     {
-        MainMenuUI.OnButtonSelected += PlaySelectSFX;
+        UIController.OnButtonSelected += PlaySelectSFX;
+        UIController.OnButtonClicked += PlayClickSFX;
     }
 
     private void OnDisable()
     {
-        MainMenuUI.OnButtonSelected -= PlaySelectSFX;
+        UIController.OnButtonSelected -= PlaySelectSFX;
+        UIController.OnButtonClicked -= PlayClickSFX;
     }
 
     private void PlaySelectSFX()
     {
         UISounds.PlaySound("ButtonSelected", transform);
+    }
+
+    private void PlayClickSFX()
+    {
+        UISounds.PlaySound("ButtonClicked", transform);
     }
 }

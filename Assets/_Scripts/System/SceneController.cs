@@ -81,7 +81,7 @@ public class SceneController : MonoBehaviour
 
     void Update()
     {
-        if (_submit != null && _submit.WasPressedThisFrame())
+        if (_submit != null && _submit.WasPressedThisFrame() && SceneManager.GetSceneByName("TitleScene").isLoaded)
         {
             SceneManager.UnloadSceneAsync("TitleScene");
             InitialLoad();
