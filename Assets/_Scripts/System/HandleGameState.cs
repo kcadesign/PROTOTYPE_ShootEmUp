@@ -38,6 +38,7 @@ public class HandleGameState : MonoBehaviour
         MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartGameButtonPressed;
         //SceneController.OnLevelLoaded += SceneController_OnLevelLoaded;
         SignalBossLevel.OnEnterBossLevel += SignalBossLevel_OnEnterBossLevel;
+        PauseMenuUI.OnPauseMainMenuButtonPressed += PauseMenuUI_OnPauseMainMenuButtonPressed;
         BoonChoiceUI.OnSkipChoice += BoonChoiceUI_OnSkipChoice;
         HandleDeath.OnBossDeath += HandleDeath_OnBossDeath;
         SignalDemoEnd.OnEnterDemoEnd += SignalDemoEnd_OnEnterDemoEnd;
@@ -58,6 +59,7 @@ public class HandleGameState : MonoBehaviour
         MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartGameButtonPressed;
         //SceneController.OnLevelLoaded -= SceneController_OnLevelLoaded;
         SignalBossLevel.OnEnterBossLevel -= SignalBossLevel_OnEnterBossLevel;
+        PauseMenuUI.OnPauseMainMenuButtonPressed -= PauseMenuUI_OnPauseMainMenuButtonPressed;
         BoonChoiceUI.OnSkipChoice -= BoonChoiceUI_OnSkipChoice;
         HandleDeath.OnBossDeath -= HandleDeath_OnBossDeath;
         SignalDemoEnd.OnEnterDemoEnd -= SignalDemoEnd_OnEnterDemoEnd;
@@ -91,6 +93,12 @@ public class HandleGameState : MonoBehaviour
     private void SignalBossLevel_OnEnterBossLevel()
     {
         UpdateGameState(GameState.BossFight);
+    }
+
+    private void PauseMenuUI_OnPauseMainMenuButtonPressed()
+    {
+        UpdateGameState(GameState.GameRestart);
+        UpdateGameState(GameState.PreGameMenu);
     }
 
     private void BoonChoiceUI_OnSkipChoice()

@@ -340,3 +340,44 @@
     border-bottom-width: 0;
     border-left-width: 0;
 }
+
+.boonButton {
+    -unity-background-image-tint-color: rgb(0, 127, 0);
+    justify-content: space-between;
+}
+
+.boonButton:focus {
+    border-left-color: rgb(255, 0, 255);
+    border-right-color: rgb(255, 0, 255);
+    border-top-color: rgb(255, 0, 255);
+    border-bottom-color: rgb(255, 0, 255);
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+}
+
+.boonButton:hover {
+    border-left-color: rgb(255, 0, 255);
+    border-right-color: rgb(255, 0, 255);
+    border-top-color: rgb(255, 0, 255);
+    border-bottom-color: rgb(255, 0, 255);
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+}
+
+.boonDescription {
+}
+
+.boonButton:active {
+    border-left-color: rgb(0, 255, 0);
+    border-right-color: rgb(0, 255, 0);
+    border-top-color: rgb(0, 255, 0);
+    border-bottom-color: rgb(0, 255, 0);
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+}

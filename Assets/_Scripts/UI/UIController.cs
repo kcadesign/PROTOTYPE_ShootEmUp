@@ -369,7 +369,7 @@ public class UIController : MonoBehaviour
     private void PlayerExperienceManager_OnExpTallied()
     {
         InputActions.FindActionMap("UI").Enable();
-        SetButtonFocus("RetryButton");
+        //SetButtonFocus("RetryButton");
     }
 
     private void PlayVideo_OnVideoFinished()

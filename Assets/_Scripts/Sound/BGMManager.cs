@@ -5,6 +5,8 @@ public class BGMManager : MonoBehaviour
 {
     private AudioSource _bGMAudioSource;
     public SoundCollection BGMCollection;
+    private AudioClip _titleBGMClip;
+
     public float FadeInDuration = 1.0f;
     public float FadeOutDuration = 1.0f;
 
@@ -15,6 +17,8 @@ public class BGMManager : MonoBehaviour
 
     private void Start()
     {
+        SwapBGM(BGMCollection.FindSoundByName("TitleBGM").AudioClips[0]);
+        _titleBGMClip = BGMCollection.FindSoundByName("TitleBGM").AudioClips[0];
         StartCoroutine(FadeInBGM(FadeInDuration));
     }
 
@@ -33,9 +37,13 @@ public class BGMManager : MonoBehaviour
         switch (state)
         {
             case HandleGameState.GameState.PreGameMenu:
-                if (_bGMAudioSource != null && !_bGMAudioSource.isPlaying)
+                if (_bGMAudioSource.clip == _titleBGMClip)
                 {
-                    StartCoroutine(CrossFadeBGM(BGMCollection.FindSoundByName("TitleBGM").AudioClips[0], FadeInDuration));
+                    return;
+                }
+                else
+                {
+                    StartCoroutine(CrossFadeBGM(BGMCollection.FindSoundByName("TitleBGM").AudioClips[0], FadeOutDuration));
                 }
                 break;
             case HandleGameState.GameState.Transition:
@@ -118,5 +126,21 @@ public class BGMManager : MonoBehaviour
         Debug.Log("BGM fade out FINISHED");
     }
 
+    private bool CheckBGMPlaying()
+    {
+        if (_bGMAudioSource.isPlaying)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
 
+    private AudioClip GetCurrentClip()
+    {
+        _titleBGMClip = _bGMAudioSource.clip;
+        return _titleBGMClip;
+    }
 }
