@@ -36,8 +36,9 @@ public class HandleGameState : MonoBehaviour
     {
         LevelEnd.OnPlayerEnterLevelEnd += LevelEnd_OnPlayerEnterLevelEnd;
         MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartGameButtonPressed;
-        SceneController.OnLevelLoaded += SceneController_OnLevelLoaded;
+        //SceneController.OnLevelLoaded += SceneController_OnLevelLoaded;
         SignalBossLevel.OnEnterBossLevel += SignalBossLevel_OnEnterBossLevel;
+        BoonChoiceUI.OnSkipChoice += BoonChoiceUI_OnSkipChoice;
         HandleDeath.OnBossDeath += HandleDeath_OnBossDeath;
         SignalDemoEnd.OnEnterDemoEnd += SignalDemoEnd_OnEnterDemoEnd;
         SignalDemoEnd.OnExitDemoEnd += SignalDemoEnd_OnExitDemoEnd;
@@ -55,8 +56,9 @@ public class HandleGameState : MonoBehaviour
     {
         LevelEnd.OnPlayerEnterLevelEnd -= LevelEnd_OnPlayerEnterLevelEnd;
         MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartGameButtonPressed;
-        SceneController.OnLevelLoaded -= SceneController_OnLevelLoaded;
+        //SceneController.OnLevelLoaded -= SceneController_OnLevelLoaded;
         SignalBossLevel.OnEnterBossLevel -= SignalBossLevel_OnEnterBossLevel;
+        BoonChoiceUI.OnSkipChoice -= BoonChoiceUI_OnSkipChoice;
         HandleDeath.OnBossDeath -= HandleDeath_OnBossDeath;
         SignalDemoEnd.OnEnterDemoEnd -= SignalDemoEnd_OnEnterDemoEnd;
         SignalDemoEnd.OnExitDemoEnd -= SignalDemoEnd_OnExitDemoEnd;
@@ -81,14 +83,20 @@ public class HandleGameState : MonoBehaviour
         UpdateGameState(GameState.CutSceneStart);
     }
 
-    private void SceneController_OnLevelLoaded()
-    {
-        //UpdateGameState(GameState.CutSceneStart);
-    }
+    //private void SceneController_OnLevelLoaded()
+    //{
+    //    UpdateGameState(GameState.CutSceneStart);
+    //}
 
     private void SignalBossLevel_OnEnterBossLevel()
     {
         UpdateGameState(GameState.BossFight);
+    }
+
+    private void BoonChoiceUI_OnSkipChoice()
+    {
+        UpdateGameState(GameState.CutSceneStart);
+
     }
 
     private void HandleDeath_OnBossDeath()

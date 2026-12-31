@@ -48,8 +48,8 @@ public class SceneController : MonoBehaviour
 
         //MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartGameButtonPressed;
         LevelSelectUI.OnLevelSelected += LevelSelectUI_OnLevelSelected;
-        RunEndMenuUI.OnRetryButtonPressed += UIController_OnRetryButtonPressed;
-        RunEndMenuUI.OnMainMenuButtonPressed += RunEndMenuUI_OnMainMenuButtonPressed;
+        //RunEndMenuUI.OnRetryButtonPressed += UIController_OnRetryButtonPressed;
+        //RunEndMenuUI.OnMainMenuButtonPressed += RunEndMenuUI_OnMainMenuButtonPressed;
         UIController.OnNextLevelRequested += RunEndMenuUI_OnNextLevelRequested;
         UIController.OnSceneReloadRequested += UIController_OnSceneReloadRequested;
 
@@ -68,8 +68,8 @@ public class SceneController : MonoBehaviour
 
         //MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartGameButtonPressed;
         LevelSelectUI.OnLevelSelected -= LevelSelectUI_OnLevelSelected;
-        RunEndMenuUI.OnRetryButtonPressed -= UIController_OnRetryButtonPressed;
-        RunEndMenuUI.OnMainMenuButtonPressed -= RunEndMenuUI_OnMainMenuButtonPressed;
+        //RunEndMenuUI.OnRetryButtonPressed -= UIController_OnRetryButtonPressed;
+        //RunEndMenuUI.OnMainMenuButtonPressed -= RunEndMenuUI_OnMainMenuButtonPressed;
         UIController.OnNextLevelRequested -= RunEndMenuUI_OnNextLevelRequested;
         UIController.OnSceneReloadRequested -= UIController_OnSceneReloadRequested;
 
@@ -140,7 +140,14 @@ public class SceneController : MonoBehaviour
             case HandleGameState.GameState.Transition:
                 break;
             case HandleGameState.GameState.CutSceneStart:
-                LoadFirstLevelAsyncAdditive();
+                if (SceneManager.GetActiveScene().name != _firstLevel)
+                {
+                    LoadFirstLevelAsyncAdditive();
+                }
+                else
+                {
+                    LoadLevelAdditiveReplace(_nextSceneToLoad);
+                }
                 break;
             case HandleGameState.GameState.CutSceneEnd:
                 break;
@@ -163,6 +170,7 @@ public class SceneController : MonoBehaviour
             case HandleGameState.GameState.XPTally:
                 break;
             case HandleGameState.GameState.GameRestart:
+                UnloadActiveScene();
                 break;
             case HandleGameState.GameState.GameFinished:
                 break;
@@ -217,25 +225,25 @@ public class SceneController : MonoBehaviour
         await LoadLevelAdditive(sceneName);
     }
 
-    private async void UIController_OnRetryButtonPressed()
-    {
-        UnloadActiveScene();
+    //private async void UIController_OnRetryButtonPressed()
+    //{
+    //    UnloadActiveScene();
 
-        try
-        {
-            await LoadLevelAdditive(_firstLevel);
-        }
-        catch (Exception ex)
-        {
-            Debug.LogException(ex);
-        }
+    //    try
+    //    {
+    //        await LoadLevelAdditive(_firstLevel);
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Debug.LogException(ex);
+    //    }
 
-    }
+    //}
 
-    private async void RunEndMenuUI_OnMainMenuButtonPressed()
-    {
-        UnloadActiveScene();
-    }
+    //private async void RunEndMenuUI_OnMainMenuButtonPressed()
+    //{
+    //    UnloadActiveScene();
+    //}
 
     private static void UnloadActiveScene()
     {

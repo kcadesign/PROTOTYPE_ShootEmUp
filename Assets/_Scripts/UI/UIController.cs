@@ -108,8 +108,8 @@ public class UIController : MonoBehaviour
         BoonChoiceUI.OnCardSelected += BoonChoiceUI_OnCardSelected;
         BoonChoiceUI.OnSkipChoice += BoonChoiceUI_OnSkipChoice;
 
-        RunEndMenuUI.OnRetryButtonPressed += TransitionToHUDPanel;
-        RunEndMenuUI.OnMainMenuButtonPressed += TransitionToMainMenu;
+        //RunEndMenuUI.OnRetryButtonPressed += TransitionToHUDPanel;
+        //RunEndMenuUI.OnMainMenuButtonPressed += TransitionToMainMenu;
 
         PauseMenuUI.OnResumeButtonPressed += PauseMenuUI_OnResumeButtonPressed;
         PauseMenuUI.OnPauseMainMenuButtonPressed += TransitionToMainMenu;
@@ -150,8 +150,8 @@ public class UIController : MonoBehaviour
         BoonChoiceUI.OnCardSelected -= BoonChoiceUI_OnCardSelected;
         BoonChoiceUI.OnSkipChoice -= BoonChoiceUI_OnSkipChoice;
 
-        RunEndMenuUI.OnRetryButtonPressed -= TransitionToHUDPanel;
-        RunEndMenuUI.OnMainMenuButtonPressed -= TransitionToMainMenu;
+        //RunEndMenuUI.OnRetryButtonPressed -= TransitionToHUDPanel;
+        //RunEndMenuUI.OnMainMenuButtonPressed -= TransitionToMainMenu;
 
         PauseMenuUI.OnResumeButtonPressed -= PauseMenuUI_OnResumeButtonPressed;
         PauseMenuUI.OnPauseMainMenuButtonPressed -= TransitionToMainMenu;
@@ -174,10 +174,10 @@ public class UIController : MonoBehaviour
         PlayVideo.OnVideoFinished -= PlayVideo_OnVideoFinished;
     }
 
-    private void Start()
-    {
-        StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
-    }
+    //private void Start()
+    //{
+    //    StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
+    //}
 
     private void SetButtonFocus(string buttonName)
     {
@@ -207,6 +207,7 @@ public class UIController : MonoBehaviour
         {
             case HandleGameState.GameState.PreGameMenu:
                 _canPause = false;
+                StartCoroutine(Transition(_mainMenuPanel, "StartButton", TransitionLength, TransitionHoldLength));
                 break;
             case HandleGameState.GameState.Transition:
                 _canPause = false;
@@ -242,7 +243,7 @@ public class UIController : MonoBehaviour
                 break;
             case HandleGameState.GameState.RunEnd:
                 _canPause = false;
-                StartCoroutine(Transition(_XPPanel, TransitionLength, TransitionHoldLength));
+                StartCoroutine(Transition(_XPPanel,"RetryButton", TransitionLength, TransitionHoldLength));
                 break;
             case HandleGameState.GameState.XPTally:
                 _canPause = false;
@@ -250,10 +251,11 @@ public class UIController : MonoBehaviour
                 break;
             case HandleGameState.GameState.GameRestart:
                 _canPause = false;
+                StartCoroutine(Transition(TransitionLength, TransitionHoldLength));
                 break;
             case HandleGameState.GameState.GameFinished:
                 _canPause = false;
-                StartCoroutine(Transition(_demoEndPanel, TransitionLength, TransitionHoldLength));
+                StartCoroutine(Transition(_demoEndPanel,"WishlistButton", TransitionLength, TransitionHoldLength));
                 break;
             case HandleGameState.GameState.Credits:
                 _canPause = false;
@@ -271,7 +273,7 @@ public class UIController : MonoBehaviour
 
     private void TransitionToLevelSelectPanel()
     {
-        StartCoroutine(Transition(_levelSelectPanel, TransitionLength, TransitionHoldLength));
+        StartCoroutine(Transition(_levelSelectPanel,"Level04", TransitionLength, TransitionHoldLength));
     }
 
     private void LevelSelectUI_OnLevelSelected(string levelName)
@@ -282,13 +284,13 @@ public class UIController : MonoBehaviour
 
     private void LevelSelectUI_OnBackButtonPressed()
     {
-        StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
+        StartCoroutine(Transition(_mainMenuPanel, "StartButton", TransitionLength, TransitionHoldLength));
         Debug.Log("Back button clicked");
     }
 
     private void MainMenuUI_OnSettingsButtonPressed()
     {
-        StartCoroutine(Transition(_settingsPanel, TransitionLength, TransitionHoldLength));
+        StartCoroutine(Transition(_settingsPanel, "ControlsSettingButton", TransitionLength, TransitionHoldLength));
     }
 
     private void ToggleAirJumpButton_Clicked()
@@ -325,7 +327,7 @@ public class UIController : MonoBehaviour
     private void BoonChoiceUI_OnSkipChoice()
     {
         Debug.Log("Skip choice button clicked");
-        StartCoroutine(Transition(OnNextLevelRequested, _HUDPanel, TransitionLength, TransitionHoldLength));
+        StartCoroutine(Transition(TransitionLength, TransitionHoldLength));
     }
 
     private void TransitionToHUDPanel()
@@ -336,7 +338,7 @@ public class UIController : MonoBehaviour
 
     private void TransitionToMainMenu()
     {
-        StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
+        StartCoroutine(Transition(_mainMenuPanel,"StartButton", TransitionLength, TransitionHoldLength));
         Debug.Log("Transitioning to main menu panel.");
     }
 
@@ -350,7 +352,7 @@ public class UIController : MonoBehaviour
 
     private void LevelEnd_OnPlayerEnterLevelEnd()
     {
-        StartCoroutine(Transition(_boonChoicePanel, TransitionLength, TransitionHoldLength));
+        StartCoroutine(Transition(_boonChoicePanel, "Choice1Button", TransitionLength, TransitionHoldLength));
     }
 
     private void HandleDeath_OnBossDeath()
@@ -361,7 +363,7 @@ public class UIController : MonoBehaviour
 
     private void SceneController_OnNoMoreLevels()
     {
-        StartCoroutine(Transition(_mainMenuPanel, TransitionLength, TransitionHoldLength));
+        StartCoroutine(Transition(_mainMenuPanel, "StartButton", TransitionLength, TransitionHoldLength));
     }
 
     private void PlayerExperienceManager_OnExpTallied()
@@ -375,6 +377,7 @@ public class UIController : MonoBehaviour
         StartCoroutine(Transition(_HUDPanel, TransitionLength, TransitionHoldLength));
     }
 
+    // Transition to blank UI (does not display UI after transition)
     private IEnumerator Transition(float transitionLength, float holdLength)
     {
         // set the transition panel size to be the same as the screen size
@@ -410,7 +413,45 @@ public class UIController : MonoBehaviour
         _transitionPanel.style.translate = _transitionStartPosition;
     }
 
+    // Transition to UI panel with focus on a button
+    private IEnumerator Transition(VisualElement toElement, string focusButton, float transitionLength, float holdLength)
+    {
+        // set the transition panel size to be the same as the screen size
+        _transitionPanel.style.width = Screen.width;
+        _transitionPanel.style.height = Screen.height;
 
+        _transitionPanel.style.translate = _transitionStartPosition;
+
+        _transitionPanel.style.transitionDuration = new StyleList<TimeValue>
+        {
+            value = new List<TimeValue> { TimeValue.Seconds(transitionLength) }
+        };
+
+        _transitionPanel.style.translate = _transitionMidPosition;
+        yield return new WaitForSecondsRealtime(transitionLength);
+
+        // set all children of the root visual element to display none
+        foreach (VisualElement child in _uIDocument.rootVisualElement.Children())
+        {
+            child.style.display = DisplayStyle.None;
+        }
+        // set the transition panel and the toElement to display flex
+        _transitionPanel.style.display = DisplayStyle.Flex;
+        toElement.style.display = DisplayStyle.Flex;
+
+        yield return new WaitForSecondsRealtime(holdLength);
+        _transitionPanel.style.translate = _transitionEndPosition;
+        yield return new WaitForSecondsRealtime(transitionLength);
+
+        _transitionPanel.style.transitionDuration = new StyleList<TimeValue>
+        {
+            value = new List<TimeValue> { TimeValue.Seconds(0) }
+        };
+        _transitionPanel.style.translate = _transitionStartPosition;
+        SetButtonFocus(focusButton);
+    }
+
+    // Transition to a panel without a button focus, usually HUD
     private IEnumerator Transition(VisualElement toElement, float transitionLength, float holdLength)
     {
         // set the transition panel size to be the same as the screen size
@@ -447,6 +488,7 @@ public class UIController : MonoBehaviour
         _transitionPanel.style.translate = _transitionStartPosition;
     }
 
+    // Transition to a panel and invoke an action after the transition
     private IEnumerator Transition(Action action, VisualElement toElement, float transitionLength, float holdLength)
     {
         // set the transition panel size to be the same as the screen size
