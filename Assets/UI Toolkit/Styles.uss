@@ -307,7 +307,7 @@
 }
 
 .unity-label {
-    -unity-font-definition: resource("FlatSkin/Font/Roboto-Bold");
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Font/Roboto-Bold.ttf?fileID=12800000&guid=cf95b5b6acd486d469ea80bc0476efa6&type=3#Roboto-Bold");
     font-size: 30px;
     color: rgb(255, 255, 255);
     margin-top: 0;
@@ -315,7 +315,7 @@
     margin-bottom: 0;
     margin-left: 0;
     padding-top: 0;
-    padding-right: 40px;
+    padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
 }
