@@ -71,6 +71,8 @@ public class BGMManager : MonoBehaviour
             case HandleGameState.GameState.ChoosePowerup:
                 break;
             case HandleGameState.GameState.BossFight:
+                StartCoroutine(CrossFadeBGM(BGMCollection.FindSoundByName("Boss1BGM").AudioClips[0], FadeOutDuration));
+
                 break;
             case HandleGameState.GameState.RunEnd:
                 StartCoroutine(FadeOutBGM(FadeOutDuration));
