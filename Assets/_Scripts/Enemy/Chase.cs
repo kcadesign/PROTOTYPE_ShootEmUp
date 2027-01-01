@@ -83,8 +83,6 @@ public class Chase : MonoBehaviour
                 break;
             case HandleGameState.GameState.GamePaused:
                 break;
-            case HandleGameState.GameState.Shop:
-                break;
             case HandleGameState.GameState.LevelEnd:
                 MoveTowardsPlayer(0);
                 Creep(0);

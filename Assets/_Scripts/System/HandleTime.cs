@@ -28,6 +28,10 @@ public class HandleTime : MonoBehaviour
                 break;
             case HandleGameState.GameState.Transition:
                 break;
+            case HandleGameState.GameState.FirstLevel:
+                break;
+            case HandleGameState.GameState.NextLevel:
+                break;
             case HandleGameState.GameState.CutSceneStart:
                 PauseTime(true);
                 break;
@@ -42,8 +46,6 @@ public class HandleTime : MonoBehaviour
                 break;
             case HandleGameState.GameState.GamePaused:
                 PauseTime(true);
-                break;
-            case HandleGameState.GameState.Shop:
                 break;
             case HandleGameState.GameState.LevelEnd:
                 SlowTime(0.25f, 2f);

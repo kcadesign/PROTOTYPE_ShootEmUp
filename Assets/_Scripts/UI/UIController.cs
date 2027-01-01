@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using static HandleGameState;
 
 public class UIController : MonoBehaviour
 {
@@ -212,6 +213,11 @@ public class UIController : MonoBehaviour
             case HandleGameState.GameState.Transition:
                 _canPause = false;
                 break;
+            case GameState.FirstLevel:
+                break;
+            case GameState.NextLevel:
+                break;
+
             case HandleGameState.GameState.CutSceneStart:
                 _canPause = false;
                 break;
@@ -227,9 +233,6 @@ public class UIController : MonoBehaviour
             case HandleGameState.GameState.GamePaused:
                 _canPause = true;
                 SetButtonFocus("ResumeButton");
-                break;
-            case HandleGameState.GameState.Shop:
-                _canPause = false;
                 break;
             case HandleGameState.GameState.LevelEnd:
                 _canPause = false;
@@ -321,13 +324,14 @@ public class UIController : MonoBehaviour
     private void BoonChoiceUI_OnCardSelected(int cardIndex)
     {
         Debug.Log($"Card selected: {cardIndex}");
-        StartCoroutine(Transition(OnNextLevelRequested, _HUDPanel, TransitionLength, TransitionHoldLength));
+        StartCoroutine(Transition(TransitionLength, TransitionHoldLength));
     }
 
     private void BoonChoiceUI_OnSkipChoice()
     {
-        Debug.Log("Skip choice button clicked");
+        //Debug.Log("Skip choice button clicked");
         StartCoroutine(Transition(TransitionLength, TransitionHoldLength));
+        //OnNextLevelRequested?.Invoke();
     }
 
     private void TransitionToHUDPanel()

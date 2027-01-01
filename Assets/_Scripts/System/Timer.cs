@@ -42,9 +42,6 @@ public class Timer : MonoBehaviour
             case HandleGameState.GameState.GamePaused:
                 SetTimerActive(false);
                 break;
-            case HandleGameState.GameState.Shop:
-                SetTimerActive(false);
-                break;
             case HandleGameState.GameState.LevelEnd:
                 SetTimerActive(false);
                 break;

@@ -38,9 +38,6 @@ public class HandlePlayerInput : MonoBehaviour
             case HandleGameState.GameState.GamePaused:
                 InputActions.FindActionMap("Player").Disable();
                 break;
-            case HandleGameState.GameState.Shop:
-                InputActions.FindActionMap("Player").Disable();
-                break;
             case HandleGameState.GameState.LevelEnd:
                 InputActions.FindActionMap("Player").Disable();
                 break;

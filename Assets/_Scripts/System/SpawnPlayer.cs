@@ -36,7 +36,7 @@ public class SpawnPlayer : MonoBehaviour
 
     private void HandleGameState_OnGameStateChanged(HandleGameState.GameState state)
     {
-        if (state == HandleGameState.GameState.LevelStart)
+        if (state == HandleGameState.GameState.LevelStart || state == HandleGameState.GameState.BossFight)
         {
             if (_player == null)
             {

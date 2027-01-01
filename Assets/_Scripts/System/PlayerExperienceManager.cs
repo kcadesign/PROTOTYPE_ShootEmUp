@@ -72,6 +72,10 @@ public class PlayerExperienceManager : MonoBehaviour
                 break;
             case HandleGameState.GameState.Transition:
                 break;
+                case HandleGameState.GameState.FirstLevel:
+                break;
+            case HandleGameState.GameState.NextLevel:
+                break;
             case HandleGameState.GameState.CutSceneStart:
                 break;
             case HandleGameState.GameState.CutSceneEnd:
@@ -81,8 +85,6 @@ public class PlayerExperienceManager : MonoBehaviour
             case HandleGameState.GameState.Gameplay:
                 break;
             case HandleGameState.GameState.GamePaused:
-                break;
-            case HandleGameState.GameState.Shop:
                 break;
             case HandleGameState.GameState.LevelEnd:
                 break;

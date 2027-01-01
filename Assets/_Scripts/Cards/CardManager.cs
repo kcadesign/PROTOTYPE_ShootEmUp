@@ -1,4 +1,5 @@
 using UnityEngine;
+using static HandleGameState;
 
 public class CardManager : MonoBehaviour
 {
@@ -43,13 +44,16 @@ public class CardManager : MonoBehaviour
                 break;
             case HandleGameState.GameState.Transition:
                 break;
+            case GameState.FirstLevel:
+                break;
+            case GameState.NextLevel:
+                break;
+
             case HandleGameState.GameState.Gameplay:
                 break;
             case HandleGameState.GameState.LevelStart:
                 break;
             case HandleGameState.GameState.GamePaused:
-                break;
-            case HandleGameState.GameState.Shop:
                 break;
             case HandleGameState.GameState.LevelEnd:
                 break;

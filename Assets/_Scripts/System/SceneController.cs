@@ -50,7 +50,7 @@ public class SceneController : MonoBehaviour
         LevelSelectUI.OnLevelSelected += LevelSelectUI_OnLevelSelected;
         //RunEndMenuUI.OnRetryButtonPressed += UIController_OnRetryButtonPressed;
         //RunEndMenuUI.OnMainMenuButtonPressed += RunEndMenuUI_OnMainMenuButtonPressed;
-        UIController.OnNextLevelRequested += RunEndMenuUI_OnNextLevelRequested;
+        //UIController.OnNextLevelRequested += UIController_OnNextLevelRequested;
         UIController.OnSceneReloadRequested += UIController_OnSceneReloadRequested;
 
         LevelEnd.OnPlayerEnterLevelEnd += LevelEnd_OnPlayerEnterLevelEnd;
@@ -70,7 +70,7 @@ public class SceneController : MonoBehaviour
         LevelSelectUI.OnLevelSelected -= LevelSelectUI_OnLevelSelected;
         //RunEndMenuUI.OnRetryButtonPressed -= UIController_OnRetryButtonPressed;
         //RunEndMenuUI.OnMainMenuButtonPressed -= RunEndMenuUI_OnMainMenuButtonPressed;
-        UIController.OnNextLevelRequested -= RunEndMenuUI_OnNextLevelRequested;
+        //UIController.OnNextLevelRequested -= UIController_OnNextLevelRequested;
         UIController.OnSceneReloadRequested -= UIController_OnSceneReloadRequested;
 
         LevelEnd.OnPlayerEnterLevelEnd -= LevelEnd_OnPlayerEnterLevelEnd;
@@ -139,15 +139,13 @@ public class SceneController : MonoBehaviour
                 break;
             case HandleGameState.GameState.Transition:
                 break;
+            case HandleGameState.GameState.FirstLevel:
+                LoadFirstLevelAsyncAdditive();
+                break;
+            case HandleGameState.GameState.NextLevel:
+                LoadNextLevelAsyncAdditiveReplace();
+                break;
             case HandleGameState.GameState.CutSceneStart:
-                if (SceneManager.GetActiveScene().name != _firstLevel)
-                {
-                    LoadFirstLevelAsyncAdditive();
-                }
-                else
-                {
-                    LoadLevelAdditiveReplace(_nextSceneToLoad);
-                }
                 break;
             case HandleGameState.GameState.CutSceneEnd:
                 break;
@@ -156,8 +154,6 @@ public class SceneController : MonoBehaviour
             case HandleGameState.GameState.Gameplay:
                 break;
             case HandleGameState.GameState.GamePaused:
-                break;
-            case HandleGameState.GameState.Shop:
                 break;
             case HandleGameState.GameState.LevelEnd:
                 break;
@@ -188,6 +184,21 @@ public class SceneController : MonoBehaviour
         catch (Exception ex)
         {
             Debug.LogException(ex);
+        }
+    }
+
+    private async void LoadNextLevelAsyncAdditiveReplace()
+    {
+        Debug.Log($"Next level requested: {_nextSceneToLoad}");
+        if (!_isSceneToLoad)
+        {
+            OnNoMoreLevels?.Invoke();
+            //unload the current active scene and return to the main menu
+            UnloadActiveScene();
+        }
+        else
+        {
+            await LoadLevelAdditiveReplace(_nextSceneToLoad);
         }
     }
 
@@ -224,26 +235,6 @@ public class SceneController : MonoBehaviour
     {
         await LoadLevelAdditive(sceneName);
     }
-
-    //private async void UIController_OnRetryButtonPressed()
-    //{
-    //    UnloadActiveScene();
-
-    //    try
-    //    {
-    //        await LoadLevelAdditive(_firstLevel);
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        Debug.LogException(ex);
-    //    }
-
-    //}
-
-    //private async void RunEndMenuUI_OnMainMenuButtonPressed()
-    //{
-    //    UnloadActiveScene();
-    //}
 
     private static void UnloadActiveScene()
     {
@@ -295,20 +286,20 @@ public class SceneController : MonoBehaviour
         }
     }
 
-    private async void RunEndMenuUI_OnNextLevelRequested()
-    {
-        Debug.Log($"Next level requested: {_nextSceneToLoad}");
-        if (!_isSceneToLoad)
-        {
-            OnNoMoreLevels?.Invoke();
-            //unload the current active scene and return to the main menu
-            UnloadActiveScene();
-        }
-        else
-        {
-            await LoadLevelAdditiveReplace(_nextSceneToLoad);
-        }
-    }
+    //private async void UIController_OnNextLevelRequested()
+    //{
+    //    Debug.Log($"Next level requested: {_nextSceneToLoad}");
+    //    if (!_isSceneToLoad)
+    //    {
+    //        OnNoMoreLevels?.Invoke();
+    //        //unload the current active scene and return to the main menu
+    //        UnloadActiveScene();
+    //    }
+    //    else
+    //    {
+    //        await LoadLevelAdditiveReplace(_nextSceneToLoad);
+    //    }
+    //}
 
     private async void UIController_OnSceneReloadRequested() // DEBUG only
     {
@@ -392,95 +383,5 @@ public class SceneController : MonoBehaviour
             _nextSceneToLoad = nextSceneIndex;
         }
     }
-
-
-    //private async void TutorialInput_OnSubmitPressedEvent()
-    //{
-    //    // Activate the next scene
-    //    if (_standardModeOperation != null)
-    //    {
-    //        _standardModeOperation.allowSceneActivation = true;
-    //        while (!_standardModeOperation.isDone)
-    //        {
-    //            await Task.Yield();
-    //        }
-
-    //        // Set StandardMode as the active scene
-    //        Scene standardModeScene = SceneManager.GetSceneByName("StandardMode");
-    //        if (standardModeScene.IsValid())
-    //            SceneManager.SetActiveScene(standardModeScene);
-
-    //        Debug.Log("StandardMode activated.");
-    //    }
-
-    //    // Unload the tutorial scene AFTER activation
-    //    await UnloadSceneAsync("Tutorial");
-
-    //    OnGameStarted?.Invoke();
-    //}
-
-    //private async void HandleGameState_OnSceneReloadRequested()
-    //{
-    //    await UnloadSceneAsync("StandardMode");
-    //    //await UnloadSceneAsync("Systems");
-    //    await LoadSceneAsync("StandardMode");
-    //    //await LoadSceneAsync("Systems");
-    //    // set the active scene to StandardMode
-    //    Scene standardModeScene = SceneManager.GetSceneByName("StandardMode");
-    //    if (standardModeScene.IsValid())
-    //    {
-    //        SceneManager.SetActiveScene(standardModeScene);
-    //    }
-    //}
-
-    //public async Task LoadSceneAsync(string sceneName)
-    //{
-    //    AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-    //    asyncLoad.allowSceneActivation = true;
-    //    while (!asyncLoad.isDone)
-    //    {
-    //        //Debug.Log($"Loading {sceneName}: {asyncLoad.progress * 100}% complete");
-    //        await Task.Yield();
-    //    }
-    //    Debug.Log($"{sceneName} loaded successfully.");
-    //}
-
-    //public async Task UnloadSceneAsync(string sceneName)
-    //{
-    //    AsyncOperation asyncUnload = SceneManager.UnloadSceneAsync(sceneName);
-    //    while (!asyncUnload.isDone)
-    //    {
-    //        await Task.Yield();
-    //    }
-
-    //    Debug.Log($"{sceneName} unloaded successfully.");
-    //}
-
-    //public async Task PreloadScene(string sceneName)
-    //{
-    //    AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-    //    operation.allowSceneActivation = false;
-    //    while (operation.progress < 0.9f)
-    //    {
-    //        await Task.Yield();
-    //    }
-
-    //    Debug.Log($"{sceneName} preloaded.");
-    //}
-
-    //public async Task ActivateScene(AsyncOperation operation)
-    //{
-    //    Debug.Log(operation + " is being activated.");
-    //    if (operation != null)
-    //    {
-    //        operation.allowSceneActivation = true;
-    //        while (!operation.isDone)
-    //        {
-    //            await Task.Yield();
-    //        }
-
-    //        Debug.Log("Scene activated.");
-    //    }
-    //}
 
 }

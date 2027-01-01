@@ -58,13 +58,16 @@ public class PlayerCurrencyManager : MonoBehaviour
                 break;
             case HandleGameState.GameState.Transition:
                 break;
+            case HandleGameState.GameState.FirstLevel:
+                break;
+            case HandleGameState.GameState.NextLevel:
+                break;
+
             case HandleGameState.GameState.Gameplay:
                 break;
             case HandleGameState.GameState.LevelStart:
                 break;
             case HandleGameState.GameState.GamePaused:
-                break;
-            case HandleGameState.GameState.Shop:
                 break;
             case HandleGameState.GameState.LevelEnd:
                 _isDoubleCurrencyActive = false;

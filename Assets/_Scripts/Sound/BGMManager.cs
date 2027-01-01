@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using static HandleGameState;
 
 public class BGMManager : MonoBehaviour
 {
@@ -48,6 +49,11 @@ public class BGMManager : MonoBehaviour
                 break;
             case HandleGameState.GameState.Transition:
                 break;
+            case GameState.FirstLevel:
+                break;
+            case GameState.NextLevel:
+                break;
+
             case HandleGameState.GameState.CutSceneStart:
                 StartCoroutine(CrossFadeBGM(BGMCollection.FindSoundByName("World1BGM").AudioClips[0], FadeOutDuration));
                 break;
@@ -58,8 +64,6 @@ public class BGMManager : MonoBehaviour
             case HandleGameState.GameState.LevelStart:
                 break;
             case HandleGameState.GameState.GamePaused:
-                break;
-            case HandleGameState.GameState.Shop:
                 break;
             case HandleGameState.GameState.LevelEnd:
                 StartCoroutine(FadeOutBGM(FadeOutDuration));

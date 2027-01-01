@@ -40,6 +40,10 @@ public class PlayVideo : MonoBehaviour
                 break;
             case HandleGameState.GameState.Transition:
                 break;
+                case HandleGameState.GameState.FirstLevel:
+                break;
+                case HandleGameState.GameState.NextLevel:
+                break;
             case HandleGameState.GameState.CutSceneStart:
                 SelectRandomClip(1);
                 AddClipToPlayer(_videoClip);
@@ -52,9 +56,6 @@ public class PlayVideo : MonoBehaviour
             case HandleGameState.GameState.Gameplay:
                 break;
             case HandleGameState.GameState.GamePaused:
-                break;
-            case HandleGameState.GameState.Shop:
-
                 break;
             case HandleGameState.GameState.LevelEnd:
 

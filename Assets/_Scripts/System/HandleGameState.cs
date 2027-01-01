@@ -11,12 +11,13 @@ public class HandleGameState : MonoBehaviour
     {
         PreGameMenu,
         Transition,
+        FirstLevel,
+        NextLevel,
         CutSceneStart,
         CutSceneEnd,
         Gameplay,
         LevelStart,
         GamePaused,
-        Shop,
         LevelEnd,
         ChoosePowerup,
         BossFight,
@@ -34,11 +35,12 @@ public class HandleGameState : MonoBehaviour
 
     private void OnEnable()
     {
-        LevelEnd.OnPlayerEnterLevelEnd += LevelEnd_OnPlayerEnterLevelEnd;
         MainMenuUI.OnStartGameButtonPressed += MainMenuUI_OnStartGameButtonPressed;
+        LevelEnd.OnPlayerEnterLevelEnd += LevelEnd_OnPlayerEnterLevelEnd;
         //SceneController.OnLevelLoaded += SceneController_OnLevelLoaded;
         SignalBossLevel.OnEnterBossLevel += SignalBossLevel_OnEnterBossLevel;
         PauseMenuUI.OnPauseMainMenuButtonPressed += PauseMenuUI_OnPauseMainMenuButtonPressed;
+        BoonChoiceUI.OnCardSelected += BoonChoiceUI_OnCardSelected;
         BoonChoiceUI.OnSkipChoice += BoonChoiceUI_OnSkipChoice;
         HandleDeath.OnBossDeath += HandleDeath_OnBossDeath;
         SignalDemoEnd.OnEnterDemoEnd += SignalDemoEnd_OnEnterDemoEnd;
@@ -47,6 +49,7 @@ public class HandleGameState : MonoBehaviour
         RunEndMenuUI.OnMainMenuButtonPressed += RunEndMenuUI_OnMainMenuButtonPressed;
         RunEndMenuUI.OnRetryButtonPressed += RunEndMenuUI_OnRetryButtonPressed;
         UIController.OnPauseMenuActive += UIController_OnPauseMenuActive;
+        DemoEndMenuUI.OnDemoEndMainMenuButtonPressed += DemoEndMenuUI_OnMainMenuButtonPressed;
 
         SceneController.OnNoMoreLevels += SceneController_OnNoMoreLevels;
 
@@ -55,11 +58,12 @@ public class HandleGameState : MonoBehaviour
 
     private void OnDisable()
     {
-        LevelEnd.OnPlayerEnterLevelEnd -= LevelEnd_OnPlayerEnterLevelEnd;
         MainMenuUI.OnStartGameButtonPressed -= MainMenuUI_OnStartGameButtonPressed;
+        LevelEnd.OnPlayerEnterLevelEnd -= LevelEnd_OnPlayerEnterLevelEnd;
         //SceneController.OnLevelLoaded -= SceneController_OnLevelLoaded;
         SignalBossLevel.OnEnterBossLevel -= SignalBossLevel_OnEnterBossLevel;
         PauseMenuUI.OnPauseMainMenuButtonPressed -= PauseMenuUI_OnPauseMainMenuButtonPressed;
+        BoonChoiceUI.OnCardSelected -= BoonChoiceUI_OnCardSelected;
         BoonChoiceUI.OnSkipChoice -= BoonChoiceUI_OnSkipChoice;
         HandleDeath.OnBossDeath -= HandleDeath_OnBossDeath;
         SignalDemoEnd.OnEnterDemoEnd -= SignalDemoEnd_OnEnterDemoEnd;
@@ -68,6 +72,7 @@ public class HandleGameState : MonoBehaviour
         RunEndMenuUI.OnMainMenuButtonPressed -= RunEndMenuUI_OnMainMenuButtonPressed;
         RunEndMenuUI.OnRetryButtonPressed -= RunEndMenuUI_OnRetryButtonPressed;
         UIController.OnPauseMenuActive -= UIController_OnPauseMenuActive;
+        DemoEndMenuUI.OnDemoEndMainMenuButtonPressed -= DemoEndMenuUI_OnMainMenuButtonPressed;
 
         SceneController.OnNoMoreLevels -= SceneController_OnNoMoreLevels;
 
@@ -82,6 +87,7 @@ public class HandleGameState : MonoBehaviour
 
     private void MainMenuUI_OnStartGameButtonPressed()
     {
+        UpdateGameState(GameState.FirstLevel);
         UpdateGameState(GameState.CutSceneStart);
     }
 
@@ -93,6 +99,7 @@ public class HandleGameState : MonoBehaviour
     private void SignalBossLevel_OnEnterBossLevel()
     {
         UpdateGameState(GameState.BossFight);
+        UpdateGameState(GameState.Gameplay);
     }
 
     private void PauseMenuUI_OnPauseMainMenuButtonPressed()
@@ -101,8 +108,15 @@ public class HandleGameState : MonoBehaviour
         UpdateGameState(GameState.PreGameMenu);
     }
 
+    private void BoonChoiceUI_OnCardSelected(int cardIndex)
+    {
+        UpdateGameState(GameState.NextLevel);
+        UpdateGameState(GameState.CutSceneStart);
+    }
+
     private void BoonChoiceUI_OnSkipChoice()
     {
+        UpdateGameState(GameState.NextLevel);
         UpdateGameState(GameState.CutSceneStart);
 
     }
@@ -140,6 +154,7 @@ public class HandleGameState : MonoBehaviour
     private void RunEndMenuUI_OnRetryButtonPressed()
     {
         UpdateGameState(GameState.GameRestart);
+        UpdateGameState(GameState.FirstLevel);
         UpdateGameState(GameState.CutSceneStart);
         //UpdateGameState(GameState.LevelStart);
         //UpdateGameState(GameState.Gameplay);
@@ -155,6 +170,12 @@ public class HandleGameState : MonoBehaviour
         {
             UpdateGameState(GameState.Gameplay);
         }
+    }
+
+    private void DemoEndMenuUI_OnMainMenuButtonPressed()
+    {
+        UpdateGameState(GameState.GameRestart);
+        UpdateGameState(GameState.PreGameMenu);
     }
 
     private void SceneController_OnNoMoreLevels()
@@ -179,6 +200,10 @@ public class HandleGameState : MonoBehaviour
                 break;
             case GameState.Transition:
                 break;
+                case GameState.FirstLevel:
+                break;
+                case GameState.NextLevel:
+                break;
             case GameState.CutSceneStart:
                 break;
             case GameState.CutSceneEnd:
@@ -188,8 +213,6 @@ public class HandleGameState : MonoBehaviour
             case GameState.Gameplay:
                 break;
             case GameState.GamePaused:
-                break;
-            case GameState.Shop:
                 break;
             case GameState.LevelEnd:
                 break;
