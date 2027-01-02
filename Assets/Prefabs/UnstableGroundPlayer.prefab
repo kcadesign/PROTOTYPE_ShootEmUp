@@ -298,7 +298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 279aaa4a9df424342a4c35a192b23eb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  PlayerActivated: 0
+  PlayerActivated: 1
   ActiveRender: {fileID: 9117935766188597666}
   InactiveRender: {fileID: 3360919845464017877}
   HorizontalFrequency: 25

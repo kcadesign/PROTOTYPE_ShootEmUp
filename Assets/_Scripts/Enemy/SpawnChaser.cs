@@ -54,11 +54,13 @@ public class SpawnChaser : MonoBehaviour
             {
                 Debug.Log("Chaser already exists. Moving chaser to spawn position.");
                 _chaser.GetComponent<Chase>().SetPosition(BossLevelSpawnPosition);
+                _chaser.GetComponent<Chase>().SetBossFight(true);
 
                 if (!_chaser.activeSelf)
                 {
                     Debug.Log("Chaser inactive. Setting active now and resetting health.");
                     _chaser.SetActive(true);
+                    _chaser.GetComponent<Chase>().SetBossFight(true);
                 }
             }
         }

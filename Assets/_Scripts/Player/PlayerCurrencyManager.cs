@@ -55,6 +55,7 @@ public class PlayerCurrencyManager : MonoBehaviour
         switch (state)
         {
             case HandleGameState.GameState.PreGameMenu:
+                _isDoubleCurrencyActive = false;
                 break;
             case HandleGameState.GameState.Transition:
                 break;
@@ -83,6 +84,7 @@ public class PlayerCurrencyManager : MonoBehaviour
             case HandleGameState.GameState.GameRestart:
                 PlayerStatsData.ResetCurrentCurrency();
                 PlayerStatsData.ResetRunTotalCurrency();
+                _isDoubleCurrencyActive = false;
                 break;
             case HandleGameState.GameState.GameFinished:
                 break;

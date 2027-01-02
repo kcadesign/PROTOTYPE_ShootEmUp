@@ -31,3 +31,12 @@ MonoBehaviour:
     Pitch: 3
     SpatialBlend: 0
     Loop: 1
+  - Name: Boss1BGM
+    AudioClips:
+    - {fileID: 8300000, guid: 32107723ff85b80408b69e3296e3efe3, type: 3}
+    AudioMixerGroup: {fileID: -4156684619440824686, guid: 077009feccdd7be4a9b533e0eb9cef39, type: 2}
+    Volume: 1
+    RandomizePitch: 0
+    Pitch: 3
+    SpatialBlend: 0
+    Loop: 1

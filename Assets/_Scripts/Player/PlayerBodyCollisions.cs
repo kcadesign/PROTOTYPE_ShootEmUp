@@ -24,6 +24,7 @@ public class PlayerBodyCollisions : MonoBehaviour
 
     [Header("Launch Settings")]
     public float LaunchMultiplier = 1.0f;
+    public float PowerupLaunchMultiplier = 1.5f;
 
     private void Awake()
     {
@@ -39,17 +40,28 @@ public class PlayerBodyCollisions : MonoBehaviour
     private void OnEnable()
     {
         EnemyLaunchMultiplier.OnMultiplyEnemyLaunch += EnemyLaunchMultiplier_OnMultiplyEnemyLaunch;
+        HandleGameState.OnGameStateChanged += HandleGameState_OnGameStateChanged;
     }
 
     private void OnDisable()
     {
         EnemyLaunchMultiplier.OnMultiplyEnemyLaunch -= EnemyLaunchMultiplier_OnMultiplyEnemyLaunch;
+        HandleGameState.OnGameStateChanged -= HandleGameState_OnGameStateChanged;
     }
 
     private void EnemyLaunchMultiplier_OnMultiplyEnemyLaunch()
     {
-        MultiplyLaunchMultiplier(1.5f);
+        MultiplyLaunchMultiplier(PowerupLaunchMultiplier);
         Debug.Log("Launch multiplier increased to: " + LaunchMultiplier);
+    }
+
+    private void HandleGameState_OnGameStateChanged(HandleGameState.GameState state)
+    {
+        if (state == HandleGameState.GameState.GameRestart || state == HandleGameState.GameState.PreGameMenu)
+        {
+            ResetLaunchMultiplier(PowerupLaunchMultiplier);
+            Debug.Log("Launch multiplier reset to: " + LaunchMultiplier);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -181,5 +193,10 @@ public class PlayerBodyCollisions : MonoBehaviour
     public void MultiplyLaunchMultiplier(float amount)
     {
         LaunchMultiplier *= amount;
+    }
+
+    public void ResetLaunchMultiplier(float amount)
+    {
+        LaunchMultiplier /= amount;
     }
 }

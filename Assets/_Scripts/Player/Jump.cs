@@ -73,12 +73,14 @@ public class Jump : MonoBehaviour
 
     private void OnEnable()
     {
+        HandleGameState.OnGameStateChanged += HandleGameState_OnGameStateChanged;
         DoubleBoostJump.OnDoubleBoostJump += DoubleBoostJump_OnDoubleBoostJump;
         RecalculateJumpPhysics();
     }
 
     private void OnDisable()
     {
+        HandleGameState.OnGameStateChanged -= HandleGameState_OnGameStateChanged;
         DoubleBoostJump.OnDoubleBoostJump -= DoubleBoostJump_OnDoubleBoostJump;
     }
 
@@ -405,6 +407,23 @@ public class Jump : MonoBehaviour
     private void DoubleBoostJump_OnDoubleBoostJump()
     {
         SetAirJumpMultiplier(AirJumpMultiplier * 1.25f);
+    }
+
+    private void ResetAirJumpMultiplier()
+    {
+        SetAirJumpMultiplier(AirJumpMultiplier);
+    }
+
+    private void HandleGameState_OnGameStateChanged(HandleGameState.GameState newState)
+    {
+        switch (newState)
+        {
+            case HandleGameState.GameState.GameRestart:
+                ResetAirJumpMultiplier();
+                break;
+            default:
+                break;
+        }
     }
 
     private void LimitFallSpeed()

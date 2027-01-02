@@ -13,7 +13,7 @@ public class UIController : MonoBehaviour
     public static event Action OnResetButtonPressed;
     public static event Action OnZone2ButtonPressed;
 
-    public static event Action OnNextLevelRequested;
+    //public static event Action OnNextLevelRequested;
     public static event Action OnSceneReloadRequested;
 
     public static event Action<bool> OnPauseMenuActive;

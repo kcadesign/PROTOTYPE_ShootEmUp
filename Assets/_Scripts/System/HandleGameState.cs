@@ -200,9 +200,9 @@ public class HandleGameState : MonoBehaviour
                 break;
             case GameState.Transition:
                 break;
-                case GameState.FirstLevel:
+            case GameState.FirstLevel:
                 break;
-                case GameState.NextLevel:
+            case GameState.NextLevel:
                 break;
             case GameState.CutSceneStart:
                 break;
